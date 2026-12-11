@@ -1053,7 +1053,7 @@ const sessionId=new URLSearchParams(location.search).get('session')||'demo';
 const online={ready:false,version:'',url:'',rows:[],busy:false,receipt:null,error:''};
 async function rpc(name,...args){
  if(!hosted)throw Error('The online classroom is not configured.');
- const routes={connectionInfo:['lab_status',{p_session:sessionId,p_code:classCode}],submitWork:['lab_submit',{p_session:sessionId,p_code:classCode,p_work:args[0]}]};
+ const routes={connectionInfo:['lab_status',{p_session:sessionId,p_code:classCode}],submitWork:['lab_submit_v2',{p_session:sessionId,p_code:classCode,p_work:args[0]}]};
  const route=routes[name];if(!route)throw Error('This action requires the private dashboard.');
  const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),15000);
  try{const r=await fetch(base+'/rest/v1/rpc/'+route[0],{method:'POST',headers:{apikey:apiKey,'Content-Type':'application/json'},body:JSON.stringify(route[1]),signal:controller.signal,cache:'no-store',referrerPolicy:'no-referrer'});let result;try{result=await r.json()}catch{throw Error('Unexpected server response.')}if(!r.ok)throw Error(result.message||'Submission service unavailable.');return result}finally{clearTimeout(timeout)}
@@ -1063,12 +1063,40 @@ function setArgStatus(msg,state=''){$('argStatus').textContent=msg;$('argStatus'
 function markChanged(){online.receipt=null;if(!online.busy)setArgStatus(localMsg());refreshSubmitUI()}
 function isConnected(){return online.ready}
 function studentLink(){const u=new URL(location.href);u.search='?activity='+encodeURIComponent(D.defaultModule)+'&session='+encodeURIComponent(sessionId);u.hash='class='+encodeURIComponent($('adminKey').value.trim());return u.href}
-function refreshSubmitUI(){const m=M[argElement]||M[D.defaultModule];$('submitWorkBtn').textContent=online.busy?'Submitting…':online.receipt?'Submitted — send updated work':m.activity==='create'?'Submit my character':'Submit my work';$('submitWorkBtn').disabled=online.busy;const ready=isConnected();$('argHint').textContent=ready?'Your submission goes to your instructor’s private class collection. Use your assigned code if provided.':!hosted?'Online collection not configured. Use a backup or the instructor’s shared link.':!classCode?'Use your instructor’s full activity link to submit online. You can still prepare your answers here.':'Checking class access or connection. You can write now and retry Submit if necessary.';if($('connectionState')){$('connectionState').textContent=hosted?'Supabase configured. The class activity link enables submission; responses are private in the dashboard.':'Offline or not configured. Add the project URL and publishable key in config.js.';if($('adminKey').value.trim())$('shareLink').value=studentLink();else $('shareLink').value='';const a=$('privateSheet');a.hidden=!hosted;if(hosted)a.href='https://supabase.com/dashboard/project/'+new URL(base).hostname.split('.')[0]+'/editor';}}
+function refreshSubmitUI(){const m=M[argElement]||M[D.defaultModule];$('submitWorkBtn').textContent=online.busy?'Submitting…':online.receipt?'Submit another response':m.activity==='create'?'Submit my character':'Submit my work';$('submitWorkBtn').disabled=online.busy;const ready=isConnected();$('argHint').textContent=ready?'Your submission goes to your instructor’s private class collection. Use your assigned code if provided.':!hosted?'Online collection not configured. Use a backup or the instructor’s shared link.':!classCode?'Use your instructor’s full activity link to submit online. You can still prepare your answers here.':'Checking class access or connection. You can write now and retry Submit if necessary.';if($('connectionState')){$('connectionState').textContent=hosted?'Supabase configured. The class activity link enables submission; responses are private in the dashboard.':'Offline or not configured. Add the project URL and publishable key in config.js.';if($('adminKey').value.trim())$('shareLink').value=studentLink();else $('shareLink').value='';const a=$('privateSheet');a.hidden=!hosted;if(hosted)a.href='https://supabase.com/dashboard/project/'+new URL(base).hostname.split('.')[0]+'/editor';}}
 async function checkConnection(){online.ready=false;online.error='';if(!hosted){online.error='Configuration invalid or config.js missing. Check project URL and publishable key.'}else if(!classCode){online.error='Class access code missing. Open the full activity link including #class=.'}else{try{const r=await withTimeout(rpc('connectionInfo'),16000);online.ready=!!r.ready;online.version=version;if(!online.ready)online.error='Database lesson version mismatch or classroom not ready.'}catch(e){online.error=e.message||'Connection failed.'}}refreshSubmitUI();if(online.error)$('argHint').textContent=online.error;}
 $('adminKey').oninput=refreshSubmitUI;
 function validateActivity(){const m=M[argElement],fields=[[$('argParticipant'),'Enter your name or participant code.']];for(const f of m.fields.filter(f=>f.required!==false))fields.push([$('field-'+f.id),'Complete '+f.label.toLowerCase()+'.']);if(m.requirePrinciple)fields.push([$('principle'),'Choose one literary idea.']);for(const [el,msg] of fields){if(!el.value.trim()){el.setAttribute('aria-invalid','true');el.focus();el.scrollIntoView({block:'center',behavior:'auto'});setArgStatus(msg,'error');return false}}return true}
 function activityPayload(){const m=M[argElement],a=work.arguments[argElement]||{};return {lesson_id:D.lessonId,lesson:version,module:argElement,id:work.id,participant:work.participant.trim(),fields:Object.fromEntries(m.fields.map(f=>[f.id,String(a[f.id]||'').trim()])),principle:work.principles[argElement]||''}}
-async function submitOnline(){if(online.busy||!validateActivity())return;online.busy=true;refreshSubmitUI();if(!isConnected()){await checkConnection();if(!isConnected()){online.busy=false;refreshSubmitUI();setArgStatus('Not submitted: '+(online.error||'Character activity is not connected.'),'error');return}}const payload=activityPayload();setArgStatus('Sending your work…');refreshSubmitUI();let timerId;try{let r=await Promise.race([rpc('submitWork',payload),new Promise((_,reject)=>timerId=setTimeout(()=>reject(Error('Connection timed out.')),25000))]);if(!r?.ok||!r.receipt)throw Error('No confirmation received.');if(JSON.stringify(activityPayload())===JSON.stringify(payload)){online.receipt=r.receipt;setArgStatus('Submitted successfully ✓ Receipt: '+r.receipt+'. You may close the activity.','success')}else{online.receipt=null;setArgStatus('Earlier answers were submitted. You have changed them since; submit again to send the updated version.','error')}}catch(e){setArgStatus('No confirmation yet. Your answers remain here. Try Submit again or use a backup. '+e.message,'error')}finally{clearTimeout(timerId);online.busy=false;refreshSubmitUI()}}
+const pendingAttempts=new Map();
+async function submitOnline(){
+ if(online.busy||!validateActivity())return;
+ online.busy=true;refreshSubmitUI();
+ try{
+  if(!isConnected())await checkConnection();
+  if(!isConnected())throw Error(online.error||'Classroom not connected.');
+  const answers=activityPayload();delete answers.id;
+  const signature=JSON.stringify(answers);
+  const key='reading-lab:v2:pending:'+sessionId+':'+version+':'+argElement;
+  let pending=pendingAttempts.get(key);
+  if(!pending){try{pending=JSON.parse(sessionStorage.getItem(key)||'null')}catch{}}
+  if(!pending||pending.signature!==signature){pending={signature,id:crypto.randomUUID()};}
+  const remember=()=>{pendingAttempts.set(key,pending);try{sessionStorage.setItem(key,JSON.stringify(pending))}catch{}};
+  const forget=()=>{pendingAttempts.delete(key);try{sessionStorage.removeItem(key)}catch{}};
+  remember();setArgStatus('Sending your work…');
+  let r;
+  try{r=await rpc('submitWork',{...answers,id:pending.id})}catch(e){
+   if(!String(e.message).includes('Submission identifier conflict'))throw e;
+   pending={signature,id:crypto.randomUUID()};remember();
+   r=await rpc('submitWork',{...answers,id:pending.id});
+  }
+  if(r?.ok!==true||r.saved!==true||r.receipt!==pending.id||r.session_id!==sessionId)throw Error('No matching database receipt received.');
+  forget();const current=activityPayload();delete current.id;
+  if(JSON.stringify(current)===signature){online.receipt=r.receipt;setArgStatus('Submitted successfully ✓ Receipt: '+r.receipt,'success')}
+  else{online.receipt=null;setArgStatus('Earlier answers saved. Submit again to send your changed answers.','success')}
+ }catch(e){setArgStatus('No confirmation yet. Your answers remain here. Retry or use a backup. '+e.message,'error')}
+ finally{online.busy=false;refreshSubmitUI()}
+}
 async function copyText(value,element){try{await navigator.clipboard.writeText(value);return true}catch(e){if(element){element.focus();element.select();try{return document.execCommand('copy')}catch(e){}}return false}}
 $('labCollection').onclick=()=>{$('argument').close();openCollection()};$('submitWorkBtn').onclick=submitOnline;$('copyWork').onclick=async()=>{if(!validateActivity())return;let m=M[argElement],p=activityPayload(),v=[D.title,p.participant,...m.fields.map(f=>f.label+': '+p.fields[f.id]),...(p.principle?['Literary idea: '+p.principle]:[])].join('\n');if(await copyText(v))setArgStatus('Copied. Send it privately to your instructor; this is not an online submission.','success');else{let box=$('manualCopy');if(!box){box=document.createElement('textarea');box.id='manualCopy';box.className='copyFallback';box.readOnly=true;$('argHint').after(box)}box.value=v;box.focus();box.select();setArgStatus('Select and copy the text below to send privately to your instructor.','error')}};
 $('copyLink').onclick=async()=>{let el=$('shareLink');if(!el.value){$('remoteStatus').textContent='Deploy the classroom first.';return}$('remoteStatus').textContent=await copyText(el.value,el)?'Link copied. Share it in the meeting chat.':'Select and copy the link above.'};
