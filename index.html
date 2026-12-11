@@ -1,0 +1,1076 @@
+<!doctype html>
+<html lang="en"><head><meta name="referrer" content="no-referrer"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Poetics Lab</title><style>
+:root{--bg:#101c21;--panel:#17272d;--surface:#213239;--line:#3e4e4f;--paper:#f5eddb;--muted:#b4c2bd;--gold:#efc47f;--teal:#89d5cf;--red:#eeb19d;--ink:#152329}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--paper);font:15px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}button,input,textarea,select{font:inherit}button,a,input,textarea,select{outline-offset:4px}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--teal)}button{cursor:pointer;border:1px solid var(--line);border-radius:8px;padding:9px 13px;color:var(--paper);background:var(--surface)}button:hover{border-color:var(--gold)}button[aria-pressed=true],button.active{border-color:var(--gold);background:#554634;color:#fff3d6}button:disabled{opacity:.4;cursor:default}a{color:var(--teal)}h1,h2,h3,p{margin:0 0 12px}h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.1}h1{font-size:clamp(2rem,3vw,3.8rem)}h2{font-size:clamp(1.7rem,2.6vw,2.8rem)}h3{font-size:1.02rem}small,.muted{color:var(--muted)}.eyebrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:750}.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 22px;background:#101c21f5;border-bottom:1px solid var(--line);backdrop-filter:blur(10px)}.brand{font-size:12px;font-weight:800;letter-spacing:.15em}.brand span{color:var(--gold)}.actions,.tabs,.footer,.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.layout{display:grid;grid-template-columns:250px minmax(0,1fr) minmax(330px,35%);min-height:calc(100vh - 62px)}aside{padding:24px 18px;background:var(--panel);border-right:1px solid var(--line)}aside h1{font-size:2.45rem;margin:10px 0}.question{font:italic 1.15rem/1.4 Georgia,serif;color:#f0d8b2}.nav{display:grid;gap:8px;margin:20px 0}.nav button{text-align:left;display:flex;gap:10px;background:transparent;align-items:center}.nav button.active{background:#34413c;border-color:var(--gold)}.num{width:30px;height:30px;border:1px solid #6c7771;border-radius:50%;display:grid;place-items:center;flex:none;color:var(--gold);font-size:12px}.nav strong{display:block;font-size:14px}.nav small{font-size:11px}.primary{background:var(--gold);color:var(--ink);font-weight:750;border-color:var(--gold)}.wide{width:100%;margin:4px 0}.progress{height:5px;border-radius:5px;background:#42514f;overflow:hidden;margin:10px 0}.progress i{display:block;height:100%;background:var(--gold)}main{padding:25px clamp(16px,2.1vw,32px);min-width:0}.stagehead{display:flex;justify-content:space-between;gap:12px;align-items:start}.stagehead small{white-space:nowrap}.tabs{margin:12px 0 18px}.tabs button{flex:1;min-width:85px}.visual{min-height:245px;border:1px solid #655e4d;border-radius:14px;overflow:hidden;background:radial-gradient(ellipse at 50% 30%,#354341,#17262a 75%);padding:16px;position:relative}.visual svg{width:100%;height:auto;display:block;max-height:300px}.visual figcaption{font-size:12px;color:var(--muted);margin-top:6px}.visual figure{margin:0}.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:17px;margin:15px 0}.panel h3{color:var(--gold)}.tag{display:inline-block;border:1px solid #708783;border-radius:20px;font-size:10px;letter-spacing:.08em;padding:4px 8px;text-transform:uppercase;color:var(--teal);font-weight:700;margin-bottom:10px}.tag.history{color:var(--gold);border-color:#91764c}.tag.inference{color:var(--red);border-color:#947367}.quote{font:1.23rem/1.45 Georgia,serif;border-left:3px solid var(--gold);padding-left:13px;margin:12px 0;color:#fff3d6}.task{border-left:3px solid var(--teal);padding-left:13px}.hint{margin-top:12px;padding:12px;border-top:1px solid var(--line);color:#c8ded6}.poemPane{padding:24px 18px 24px 20px;border-left:1px solid var(--line);background:#142329;min-width:0}.poemPane h2{font-size:2rem}.poem{margin:17px 0;display:grid;gap:2px}.line{display:grid;grid-template-columns:24px minmax(0,1fr) 24px;align-items:baseline;gap:5px;background:transparent;border:1px solid transparent;text-align:left;padding:4px 3px;border-radius:4px;font:clamp(.95rem,1.13vw,1.18rem)/1.38 Georgia,serif}.line .ln,.rhyme{font:11px/1.5 system-ui;color:#9eada9}.line.active{border-color:#c7a56c;background:#4b4333;color:#fff3d6}.line:hover{background:#293b3d}.line.selected{border-color:var(--teal)}.rhyme{color:var(--gold);font-weight:700;text-align:right}.note{background:#203237;border-left:3px solid var(--teal);padding:13px;border-radius:5px;min-height:105px}.note p{margin-bottom:6px}.legend{font-size:12px;color:var(--muted)}textarea,input,select{width:100%;color:var(--paper);background:#111f24;border:1px solid #647571;border-radius:7px;padding:10px}textarea{resize:vertical;min-height:90px}label{display:block;font-weight:600;font-size:13px;margin:10px 0 5px}details{border-top:1px solid var(--line);padding:10px 0}summary{cursor:pointer;color:var(--teal)}.cards{display:grid;gap:9px}.card{border:1px solid #677570;background:#263739;border-radius:9px;padding:12px;text-align:left}.card.active{border-color:var(--gold);background:#4b4435}.card strong{display:block;color:var(--gold)}.nodes{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center;margin:12px 0}.nodes button{flex:1;min-width:110px;min-height:66px}.nodes .arrow{color:var(--gold);font-size:22px}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.modal{border:1px solid #817250;border-radius:15px;background:var(--panel);color:var(--paper);max-width:850px;width:calc(100% - 24px);max-height:90vh;padding:24px;overflow:auto}.modal::backdrop{background:#071012d9}.modal h2{margin-right:50px}.close{float:right}.quizopt{display:block;text-align:left;width:100%;margin:8px 0}.quizopt.correct{border-color:var(--teal);background:#244842}.quizopt.wrong{border-color:var(--red);background:#503c36}.status{min-height:24px;color:var(--teal);font-size:13px}.sourceList li{margin:12px 0}.checklist li{margin:8px 0}.footer{justify-content:space-between;margin-top:16px}.teacher{display:none}.teacherMode .teacher{display:block}.teacherMode .teacher.row{display:flex}.teacherMode .teacher.inline{display:inline}.projection .layout{grid-template-columns:minmax(0,1fr) minmax(420px,44%)}.projection aside{display:none}.projection main{padding:32px}.projection .line{font-size:1.45rem}.projection .visual{min-height:300px}.projection .top .brand{display:none}.projection .top{justify-content:flex-end}.projection .panel{font-size:1.15rem}.projection .hideProject{display:none}.sr{position:absolute;clip:rect(0,0,0,0);clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.smallBtn{font-size:12px}.callout{padding:12px;border:1px dashed #887851;border-radius:8px;margin:10px 0;color:#f3d9a8}.visualTitle{font:1.25rem Georgia,serif;color:var(--gold);margin-bottom:12px}.stageIntro{color:var(--muted)}.chip{display:inline-block;margin:2px;padding:3px 7px;border:1px solid #55726e;border-radius:4px;color:var(--teal);font-size:12px}.timeline{display:grid;gap:9px}.timeline button{display:grid;grid-template-columns:95px 1fr;gap:12px;text-align:left}.timeline strong{color:var(--gold)}.visual .interactiveNote{margin-top:12px;padding:11px;background:#142329;border-radius:8px;color:#e8e5d6}.rhymeOn .rhyme{visibility:visible}.rhyme{visibility:hidden}.exportrow{margin-top:10px}.rhymeKey{color:var(--gold);font-weight:700}.teacherNote{background:#302e27;border-color:#776944}.big{font-size:1.15rem}.printOnly{display:none}@media(max-width:1150px){.layout{grid-template-columns:205px minmax(0,1fr) minmax(290px,34%)}aside h1{font-size:2rem}.top{position:static}.line{font-size:1rem}}@media(max-width:900px){.layout,.projection .layout{grid-template-columns:minmax(0,1fr)}.top{position:static;flex-wrap:wrap;padding:12px}.top button{font-size:12px}.layout aside{border:0;padding:16px;min-width:0}.nav{display:flex;overflow:auto;margin:10px 0;max-width:100%}.nav button{min-width:155px}.nav small{display:none}.poemPane{grid-row:2;border-left:0;border-top:1px solid var(--line);padding:16px}.poem{grid-template-columns:1fr}.line{font-size:1.1rem}.poemPane h2{font-size:1.5rem}.layout main{padding:16px}.projection .line{font-size:1.1rem}.projection .visual{min-height:220px}.two{grid-template-columns:1fr}.visual svg{max-height:240px}}@media print{body{background:white;color:black}.top,aside,.tabs,.footer,button,textarea,input,select,.status,.modal{display:none!important}.layout{display:block}.poemPane,main,.panel,.note,.visual{background:white;color:black;border:0}.line{color:black!important;background:white!important}.muted,.eyebrow,.panel h3,.quote{color:black}.printOnly{display:block}}
+
+.layout{grid-template-columns:245px minmax(0,1fr) minmax(310px,34%)}.nav{gap:6px;margin:12px 0}.nav button{padding:8px}.nav small{display:block}.readingPane{padding:24px 18px;border-left:1px solid var(--line);background:#142329;min-width:0}.readingPane h2{font-size:1.9rem}.excerpt{width:100%;text-align:left;display:block;margin:9px 0;background:#203237;border:1px solid #526662;padding:12px;border-radius:8px}.excerpt.active{border-color:var(--gold);background:#34413c}.excerpt .quote{font-size:1.1rem;white-space:pre-wrap;margin:7px 0}.excerpt small{display:block}.topicbar{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.topicbar button{font-size:12px;padding:7px 9px}.visual{min-height:0;background:var(--panel);padding:14px}.visual .two{gap:8px}.stagehead small{white-space:normal;text-align:right}.labgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.labgrid label{margin-top:0}.labgrid textarea{min-height:58px}.charLab .labgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.charLab .labgrid .span2{grid-column:auto}.charLab .labgrid .reflection{grid-column:span 2}.charLab .labgrid .optional{grid-column:auto}.charLab #argTitle{font-size:clamp(1.6rem,2.2vw,2.3rem);margin-bottom:7px}.charLab #argQuestion{font-size:14px;margin-bottom:6px}.charLab #timerBox{margin:3px 0}.charLab #argFields{margin-top:9px}.charLab #principleBox{margin-top:0}.charLab #principleBox label{margin-top:0;font-size:12px}.charLab #principleBox select{min-height:58px}.charLab #optionalWrap{padding:5px 0;margin-top:6px;font-size:12px}.charLab #principleBox label,.charLab label[for=exitTicket]{margin-top:6px}.charLab #argHint{margin:7px 0}.charLab #argFields label{font-size:12px}.charLab #argFields textarea{padding:8px}.charLab #argFields input{min-height:38px}.charLab #argFields .reflection textarea{min-height:58px}.charLab #argFields .optional textarea{min-height:58px}.span2{grid-column:1/-1}.tiny{font-size:12px}.count{color:var(--gold);font-variant-numeric:tabular-nums}.labhead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.modal{max-width:930px}.modal .panel{margin:10px 0}.record{border-bottom:1px solid var(--line);padding:8px 0;display:flex;justify-content:space-between;gap:12px;align-items:center}.record strong{overflow-wrap:anywhere}.projection .readingPane{font-size:1.12rem}.projection .excerpt .quote{font-size:1.35rem}.projection #participantBar{display:none}.projection .topicbar button{font-size:14px}.projection .top .brand{display:none}.projection .layout{grid-template-columns:minmax(0,1fr) minmax(350px,40%)}.hidden{display:none!important}.sourceList p{margin:3px 0}.titleMark{font-size:1.9rem!important}.nav .active .num{background:var(--gold);color:var(--ink)}.danger{border-color:#947367;color:var(--red)}.sr-only{position:absolute;left:-9999px}.top .actions button{font-size:13px}.model-answer{white-space:pre-wrap}.status{overflow-wrap:anywhere}.labgrid input,.labgrid select{min-height:42px}.progress{margin:8px 0}.primary:focus-visible{outline-color:white}.readingPane .quote{pointer-events:none}.top{gap:8px}.task{margin-bottom:8px}.sourceLine{font-size:11px;color:var(--muted)}
+@media(max-width:1150px){.layout{grid-template-columns:205px minmax(0,1fr) minmax(280px,32%)}}@media(max-width:900px){.layout,.projection .layout{grid-template-columns:minmax(0,1fr)}.readingPane{border-left:0;border-top:1px solid var(--line);padding:16px}.labgrid,.charLab .labgrid{grid-template-columns:1fr}.span2,.charLab .labgrid .reflection{grid-column:auto}.stagehead{flex-wrap:wrap}.stagehead small{text-align:left}.projection main{padding:16px}.nav button{min-width:145px}.modal{padding:15px}.top .actions{gap:5px}.top .actions button{font-size:12px}.nav small{display:none}}@media print{.readingPane{background:white;color:black;border:0}.excerpt,.quote{background:white;color:black!important}.note{background:white;color:black}}
+
+/* v2: simpler reading sequence, optional controls, mobile-first forms */
+:root{--paper:#f7efdf;--muted:#c0cbc5}body{font-size:16px}.top{position:static}.top .actions{justify-content:flex-end}button{min-height:42px}.layout{grid-template-columns:220px minmax(0,1fr) minmax(300px,31%)}aside{padding:20px 15px}main{padding:24px}.readingPane{padding:24px 18px}.nav button{min-height:45px}.nav small{display:none}.nav .num{width:25px;height:25px}.titleMark{font-size:2rem!important}.stagehead h2{margin:6px 0}.topicbar button{font-size:13px;min-height:40px}.topicbar{gap:7px}.panel{padding:15px}.case{margin:10px 0;padding:13px;border:1px solid var(--line);border-radius:9px;background:#1d2f35}.case .quote{font-size:1.13rem;margin:8px 0}.case details{border-top:none;padding:5px 0}.case .sourceLine{display:block;font-size:12px}.readingPane .quote{font-size:1.14rem;margin:8px 0;pointer-events:auto}.quoteCard{padding:12px 0;border-bottom:1px solid var(--line)}.quoteCard details{border:0;padding:4px 0}.quoteCard .sourceLine{display:block;font-size:12px}.quoteCard p{margin:6px 0}.quoteCard .eyebrow{color:var(--gold)}.readingPane summary{font-size:13px}.more{margin-top:12px}.more .actions{margin:8px 0}.more button{font-size:13px}.top .teacher.inline{display:none}.teacherMode .top .teacher.inline{display:inline}.modal{max-width:760px}.modal h2{font-size:clamp(1.65rem,3vw,2.4rem)}.modal label{font-size:14px}.labgrid,.charLab .labgrid{grid-template-columns:1fr 1fr;gap:13px}.labgrid textarea{min-height:70px}.labgrid .span2{grid-column:1/-1}.labgrid #field-name{min-height:44px}.charLab #principleBox select{min-height:44px}.charLab #argFields label{font-size:14px}.modal .row{gap:8px}.argFooter{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}.argFooter .primary{min-height:44px}.guideNote{font-size:14px;color:var(--muted)}.quiet{background:transparent}.formIntro{font-size:15px;color:var(--muted)}.help{font-size:14px;color:var(--muted)}.editorText{min-height:300px;font:13px/1.45 ui-monospace,Consolas,monospace;tab-size:2}.status:empty{min-height:0}.stageIntro{margin-bottom:14px}.projection .readingPane{font-size:1.15rem}.projection .quote{font-size:1.4rem}.projection #notesWrap{display:none}.projection .layout{grid-template-columns:minmax(0,1fr) minmax(350px,40%)}.projection #stageTime{display:none}.teacherOnly{display:none}.teacherMode .teacherOnly{display:block}.sourceLine a{white-space:nowrap}.fieldHelp{font-size:13px;color:var(--muted)}.record{overflow-wrap:anywhere}.readingPane a{overflow-wrap:anywhere}.topicbar button.active{font-weight:700}.primary{font-weight:750}.hidden,[hidden]{display:none!important}.guideNote{margin:10px 0}.count{font-size:1.2rem}.modal::backdrop{background:#071012df}
+@media(max-width:1050px){.layout{grid-template-columns:190px minmax(0,1fr) minmax(260px,30%)}main{padding:18px}.readingPane{padding:18px 12px}}@media(max-width:850px){.layout,.projection .layout{grid-template-columns:1fr}.layout aside{padding:13px}.nav{display:flex;overflow:auto}.nav button{min-width:105px}.nav .num{display:none}.titleMark{font-size:1.6rem!important}.top{padding:10px}.top .actions{justify-content:flex-start}.readingPane{grid-row:auto;border:0;border-top:1px solid var(--line);padding:18px}.layout main{padding:16px}.labgrid,.charLab .labgrid{grid-template-columns:1fr}.labgrid .span2{grid-column:auto}.modal{padding:15px}.modal h2{margin-right:55px}.top .actions button{font-size:13px}.topicbar{overflow:auto;flex-wrap:wrap}.argFooter button{flex:1}.case .quote{font-size:1.15rem}.stagehead{display:block}.stagehead small{font-size:12px}.nav button{min-height:44px}.readingPane .quote{font-size:1.13rem}} @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+.charLab .labgrid .span2{grid-column:1/-1}.mobileJump{display:none}#setup{max-width:65ch}.quoteCard:first-child{padding-top:5px}#globalStatus{margin-top:8px}.labgrid textarea::placeholder,input::placeholder{color:#a7b5b1;opacity:1}.teacherMode #argFields textarea{min-height:62px}@media(max-width:850px){.mobileJump{display:inline-block;margin:0 0 12px;font-size:14px}.charLab .labgrid .span2{grid-column:auto}.charLab .labgrid textarea{min-height:58px}}
+
+/* v3: clear submission, keyboard/touch accessibility and smaller screens */
+#argument{max-height: min(92dvh, 850px);overflow-y:auto;overscroll-behavior:contain;scroll-padding-bottom:190px}#argument .submitArea{position:sticky;bottom:-24px;background:var(--panel);border-top:1px solid var(--line);padding:10px 0 12px;margin-top:14px;z-index:2}#submitWorkBtn{font-size:17px;min-height:49px;margin:0 0 5px}#argStatus{margin:0 0 6px;font-size:14px}#argHint{margin:3px 0 7px;font-size:12px}.backupActions button{font-size:12px;min-height:38px}.backupActions .quiet{padding:6px 9px}#principleBox{border-top:1px solid var(--line);padding-top:12px}#principleBox select{min-height:46px}#argument input,#argument textarea,#argument select{font-size:16px}#argument [aria-invalid=true]{border:2px solid var(--red)}#argument .field-error{color:var(--red);font-size:13px}#remoteRecords{max-height:240px;overflow:auto}#remoteRecords details{overflow-wrap:anywhere}#remoteRecords p{white-space:pre-wrap}#remoteStatus{margin-top:10px}.teacherMode #submitWorkBtn{display:block}#shareLink{font-size:13px}.top .actions{align-items:center}.copyFallback{min-height:160px;width:100%}#argParticipant{min-height:44px}.charLab #argFields textarea{min-height:64px}.status[data-state=error]{color:var(--red)}.status[data-state=success]{color:var(--teal)}
+@media(max-width:850px){#argument{width:calc(100% - 12px);max-height:96dvh;padding:14px;scroll-padding-bottom:170px}#argument .submitArea{bottom:-14px;padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))}.backupActions{gap:4px}.backupActions button{flex:1;min-height:42px}.top .actions button{min-height:44px}#argument .close{min-height:44px}.charLab #argFields label{font-size:14px}#argument input,#argument textarea,#argument select{scroll-margin-bottom:170px}#argument .labgrid{gap:8px}#argument #argTitle{font-size:1.55rem}.nav{scroll-snap-type:x proximity}.nav button{scroll-snap-align:start}}
+</style></head><body><header class="top"><div class="brand"><span id="brand"></span> / DIGITAL HUMANITIES</div><div class="actions"><button class="primary" id="quickLab">Character Lab</button><button id="modeBtn" aria-pressed="false">Instructor mode</button><button class="teacher inline" id="projectBtn" aria-pressed="false">Projection</button><button class="teacher inline" id="collectBtn">Participant work</button><button id="guideBtn">Lesson plan</button><button id="topSourceBtn">Sources &amp; method</button><button class="teacher inline" id="editorBtn">Reuse / edit</button></div></header>
+<div class="layout"><aside><div class="eyebrow" id="unit"></div><h1 class="titleMark" id="title"></h1><p class="muted" id="byline"></p><p class="question" id="central"></p><div class="eyebrow" id="navTitle"></div><nav class="nav" id="nav" aria-label="Lesson modules"></nav><button class="primary wide" id="argumentBtn">Create a character</button><details class="more"><summary>More tools</summary><button class="wide" id="quizBtn">Quick practice</button><button class="wide" id="exportBtn">Export my work</button></details><p class="status" id="globalStatus" aria-live="polite"></p><p class="help" style="margin-top:16px">Start with one example. You do not need to know literary theory in advance.</p></aside>
+<main id="mainReading"><div class="stagehead"><div><div id="stageIndex" class="eyebrow"></div><h2 id="stageTitle"></h2></div><small class="teacher" id="stageTime"></small></div><p id="stageIntro" class="stageIntro"></p><div class="topicbar" id="topics" aria-label="Choose a topic"></div><p id="setup" class="help" style="margin:12px 0"></p><a class="mobileJump" href="#readingDesk">Go to the Reading Desk ↓</a><div class="eyebrow">Read & notice</div><section id="visual"></section><section class="panel"><div class="eyebrow">Try it</div><h3 id="prompt"></h3><p class="task" id="task"></p><button id="revealBtn" aria-expanded="false">Show a possible reading</button><p id="scaffold" class="hint" hidden></p><details id="notesWrap" class="more"><summary>Make a note (optional)</summary><label for="response">Your own observation</label><textarea id="response" placeholder="I noticed… This might suggest…"></textarea><p class="status" id="saveStatus" aria-live="polite"></p></details><details class="more"><summary>More context</summary><p id="context" class="help"></p></details></section><section class="panel teacher teacherNote"><div class="eyebrow">Instructor only</div><p id="teacherNote"></p></section><div class="footer"><button id="prevBtn">← Previous</button><button id="nextBtn" class="primary">Next →</button></div></main>
+<section id="readingDesk" class="readingPane" aria-label="Primary text reading desk"><div class="eyebrow">Primary text</div><h2>Reading desk</h2><a class="mobileJump" href="#mainReading">Back to the example ↑</a><p id="deskIntro" class="help"></p><div id="excerpts"></div><details id="allQuotes" class="more"><summary>Browse quotations from every module</summary><div id="quoteIndex"></div></details></section></div>
+<dialog class="modal" id="argument" aria-labelledby="argTitle"><button class="close" data-close>Close ×</button><div class="eyebrow" id="argEyebrow"></div><h2 id="argTitle"></h2><p class="formIntro" id="argQuestion"></p><div class="row"><div style="flex:1;min-width:170px"><label for="argParticipant">Your name or participant code</label><input id="argParticipant" maxlength="100" placeholder="e.g. P01" autocomplete="off"></div><div id="timerBox" class="teacher" style="padding:5px 0"><div class="labhead"><strong class="count" id="clock">05:00</strong><button id="timerStart">Start timer</button><button id="timerReset">Reset</button></div></div></div><div class="labgrid" id="argFields" style="margin-top:14px"></div><section class="more" id="principleBox"><h3 style="margin:0 0 4px">Connect to a literary idea</h3><label for="principle">Which idea best fits your character?</label><select id="principle"></select><p class="help" style="margin:6px 0">Choose one. You can explain your choice aloud in class.</p></section><details class="more"><summary>Need an example?</summary><p class="model-answer" id="argModel"></p></details><div class="submitArea"><p id="argStatus" class="status" role="status" aria-live="polite"></p><button class="primary wide" id="submitWorkBtn">Submit my character</button><p class="help" id="argHint">Checking classroom connection…</p><div class="row backupActions"><button class="quiet" id="argExport">Download backup</button><button class="quiet" id="copyWork">Copy for instructor</button><button class="teacher inline" id="labCollection">Export participant’s work (CSV)</button><button class="teacher inline" id="saveParticipant">Save locally</button><button class="teacher inline" id="newDraft">New participant</button></div></div></dialog>
+<dialog class="modal" id="collection" aria-labelledby="collectionTitle"><button class="close" data-close>Close ×</button><h2 id="collectionTitle">Participant work</h2><section class="panel"><h3>Online classroom collection</h3><p id="connectionState" class="help">Checking connection…</p><label for="adminKey">Class access code (for generating the student link)</label><input id="adminKey" type="password" autocomplete="off" placeholder="Class code from your private setup instructions"><label for="shareLink">Student activity link</label><input id="shareLink" readonly placeholder="Enter the class access code above"><button id="copyLink">Copy activity link</button><div class="row" style="margin-top:12px"><a id="privateSheet" class="primary" style="padding:10px;border-radius:7px;text-decoration:none" target="_blank" rel="noopener noreferrer">Open private submissions / CSV ↗</a></div><p class="help">Sign in to your own Supabase dashboard. Open the poetics_submissions table to view or export all responses. No participant data is readable from this public website.</p><p class="status" role="status" id="remoteStatus"></p><div id="remoteRecords" hidden></div></section><details class="more"><summary>Offline backups &amp; shared-device collection</summary><p class="help">Only use this if online submission is unavailable. Import downloaded JSON backups or save work completed on this device.</p><div class="row"><button id="captureCurrent">Save current participant</button><button id="newParticipant">New participant</button><button id="importBtn">Import student files (JSON)</button><input id="importFiles" type="file" accept=".json,application/json" multiple hidden></div><div id="records"></div><div class="row"><button class="primary" id="collectExport">Export local backups (CSV)</button><button class="danger" id="clearRecords">Clear collection</button></div><p id="collectionStatus" class="status" aria-live="polite"></p><p class="help">One row per participant per module containing work. Importing the same draft again updates its record. Only files from this exact lesson version can be imported.</p></details></dialog>
+<dialog class="modal" id="quiz" aria-labelledby="quizTitle"><button class="close" data-close>Close ×</button><h2 id="quizTitle"></h2><p id="quizProgress" class="muted"></p><div id="quizBody"></div><p id="quizFeedback" class="status" aria-live="polite"></p><div class="footer"><button id="quizBack">← Previous</button><button id="quizCheck" class="primary">Check answer</button><button id="quizNext">Next →</button></div><button id="quizReset" class="quiet">Restart practice</button></dialog>
+<dialog class="modal" id="sources" aria-labelledby="sourceTitle"><button class="close" data-close>Close ×</button><h2 id="sourceTitle">Sources & method</h2><p id="method"></p><ol id="sourceList" class="sourceList"></ol></dialog>
+<dialog class="modal" id="guide" aria-labelledby="guideTitle"><button class="close" data-close>Close ×</button><h2 id="guideTitle">Teaching plan</h2><p id="guideDuration" class="eyebrow"></p><h3>Learning outcomes</h3><ul id="outcomes"></ul><div id="plan"></div><h3>Formative assessment</h3><p id="rubric"></p><p id="guideNote" class="guideNote"></p><h3>Collect student work</h3><p>For online or hybrid classes, share the private Character Lab activity link. Students submit directly. The instructor views the cumulative collection in the private Supabase Table Editor. If disconnected, use Download backup or Copy for instructor and send the work privately.</p></dialog>
+<dialog class="modal" id="editor" aria-labelledby="editorTitle"><button class="close" data-close>Close ×</button><div class="eyebrow">Instructor tools</div><h2 id="editorTitle">Reuse this teaching aid</h2><p>Change the lesson data, not the interface. Create a new lesson for a poem, play, novel or another course. Export student work before switching lessons.</p><div class="row"><button id="loadEditor">Load current lesson</button><button id="starterBtn">Load simple starter</button><button id="loadFileBtn">Open lesson JSON</button><input id="loadFile" type="file" accept=".json,application/json" hidden></div><label for="lessonEdit">Lesson data (JSON)</label><textarea id="lessonEdit" class="editorText" spellcheck="false" wrap="off"></textarea><details class="more"><summary>How to edit the JSON</summary><p>Change title, byline, defaultModule and the module list. Each module needs a name, question, short description, topics, quotes, activity fields and optional quiz. The order array lists module IDs. Each quote references a key in sources. Use the starter for a one-text lesson. Do not change IDs once students begin work.</p></details><div class="row" style="margin-top:12px"><button id="validateLesson">Validate</button><button id="applyLesson">Apply / preview</button><button id="downloadJSON">Download JSON</button><button id="downloadHTML" class="primary">Save as new HTML</button></div><p id="editorStatus" class="status" aria-live="polite"></p><p class="help">Saved HTML contains the new lesson only, not participant records or private drafts. Each exact lesson version has its own local records.</p></dialog><script id="lab-host-config" src="config.js"></script><script id="lesson-data" type="application/json">{
+  "modules": {
+    "character": {
+      "name": "Character",
+      "greek": "Ēthos",
+      "desc": "What a person values and chooses.",
+      "question": "How do writers make imagined lives convincing?",
+      "topics": [
+        {
+          "title": "Revealing character",
+          "short": "08–10 min · slides 6–7",
+          "refs": [
+            {
+              "label": "Version A",
+              "quote": "She was a compassionate woman.",
+              "source": "demo",
+              "question": "What has the writer told you?",
+              "annotation": "An explicit label directs interpretation.",
+              "kind": "Classroom example"
+            },
+            {
+              "label": "Version B",
+              "quote": "She had enough money to buy only one meal. Seeing a hungry child outside the shop, she handed him the money and walked home.",
+              "source": "demo",
+              "question": "What can you infer from her action?",
+              "annotation": "“Only one meal” establishes a cost; giving away the money reveals a choice. Compassion is one reading, but self-sacrifice or imprudence may also be argued.",
+              "kind": "Classroom example"
+            },
+            {
+              "label": "Aristotle · Chapter 15",
+              "quote": "what a personage says or does reveals a certain moral purpose",
+              "source": "15",
+              "question": "Why does “reveals” matter?",
+              "annotation": "Speech and action provide evidence from which a reader infers moral purpose; the reader must distinguish inference from observation.",
+              "kind": "Short quotation"
+            }
+          ],
+          "context": "Aristotle discusses tragic character in Chapter 15; Chapter 6 ranks plot first and character second. The exercise is the instructor’s own teaching example.",
+          "interpretation": "A description names a quality. An action allows readers to infer qualities. Distinguish what the text states from what we infer.",
+          "task": "What changes when the second version is revealed? Point to one detail.",
+          "teacher": "Reveal Version B after the first response. Ask for evidence, not a list of adjectives.",
+          "revealAfterFirst": true,
+          "setup": "Read the first description. Then reveal a version in which the woman makes a choice."
+        },
+        {
+          "title": "I. Goodness",
+          "short": "10–13 min · slide 8",
+          "refs": [
+            {
+              "label": "Oedipus · opening speech",
+              "quote": "My children / I, Oedipus renowned of all.",
+              "source": "jebb",
+              "question": "What do “children” and “renowned” reveal?",
+              "annotation": "These are two separate extracts, not one continuous sentence. “Children” may suggest care or paternal authority; “renowned” foregrounds reputation.",
+              "kind": "Two separate extracts"
+            },
+            {
+              "label": "Sivagami · succession decision",
+              "quote": "That is the difference between a soldier and a king.",
+              "source": "film",
+              "question": "What distinction does she make?",
+              "annotation": "In the supplied lecture context she values protection of subjects over military victory alone. The contrast defines her conception of kingship.",
+              "kind": "Instructor’s English rendering"
+            }
+          ],
+          "context": "Oedipus addresses a city in crisis. Sivagami chooses a successor after a battle. Greek tragedy and Telugu cinema have different historical and formal conventions.",
+          "interpretation": "Goodness concerns moral purpose, not a requirement that every tragic protagonist be morally perfect. Care and authority can coexist.",
+          "task": "Pick one word from either ruler. What does it tell you about their idea of leadership?",
+          "teacher": "Invite contrasting answers about paternal care and political authority; avoid announcing an interpretation before students respond.",
+          "setup": "Oedipus faces a plague in Thebes. Sivagami chooses a ruler after a battle. Both speak about responsibility."
+        },
+        {
+          "title": "Hamartia",
+          "short": "13–15 min · slide 9",
+          "refs": [
+            {
+              "label": "Aristotle · Chapter 13",
+              "quote": "Hamartia (ἁμαρτία) — error, mistake or failure of judgment.",
+              "source": "13",
+              "question": "Must a tragic error be a permanent flaw?",
+              "annotation": "This is a teaching paraphrase, not a verbatim translation. Aristotle discusses the tragic protagonist’s error within his account of plot; it is not a fifth character principle.",
+              "kind": "Teaching paraphrase"
+            },
+            {
+              "label": "Oedipus · herdsman scene",
+              "quote": "And I of hearing; yet must I hear.",
+              "source": "jebb2",
+              "question": "What is the force of “must”?",
+              "annotation": "The modal verb marks an obligation or compulsion to know. His inquiry uncovers the earlier acts committed in ignorance; the inquiry is not itself identical to the original error.",
+              "kind": "Short quotation"
+            }
+          ],
+          "context": "Oedipus learns that he unknowingly killed his father and married his mother. In The Conclusion, Sivagami orders Amarendra’s death under deception and incomplete knowledge.",
+          "interpretation": "Admiration and error can coexist. The tragic consequences need not establish an inherently wicked character.",
+          "task": "What can go wrong when a powerful person acts without knowing the whole truth?",
+          "teacher": "Keep hamartia connected to Chapter 13, not the four Chapter 15 criteria. Ask why the writer permits incomplete knowledge.",
+          "setup": "Oedipus wants to discover the truth about Thebes. Sivagami makes a grave decision with incomplete information."
+        },
+        {
+          "title": "II. Appropriateness",
+          "short": "15–17 min · slide 10",
+          "refs": [
+            {
+              "label": "Aristotle · historical assumption",
+              "quote": "Aristotle considers certain masculine qualities inappropriate in female characters.",
+              "source": "15",
+              "question": "Which assumptions are historical rather than universal?",
+              "annotation": "Instructor paraphrase. The criterion reflects ancient gender hierarchies; a modern reading can question them.",
+              "kind": "Teaching paraphrase"
+            },
+            {
+              "label": "Sivagami · political authority",
+              "quote": "That is my word and my word is law!",
+              "source": "film",
+              "question": "What happens when “word” becomes “law”?",
+              "annotation": "Repetition and the equation of speech with law assert sovereignty. Confidence may be persuasive or authoritarian, depending on context.",
+              "kind": "Instructor’s English rendering"
+            }
+          ],
+          "context": "Chapter 15’s criterion of suitability is shaped by the social world of ancient Greece. Sivagami is a politically authoritative woman in a fictional kingdom.",
+          "interpretation": "A character can be credible while challenging social expectations. Do not collapse suitability into conformity or consistency.",
+          "task": "Which expectation does Sivagami challenge? Point to her words.",
+          "teacher": "Ask whether disobeying a gender convention makes a character unconvincing. Invite a reasoned disagreement.",
+          "setup": "Sivagami speaks with the authority of a ruler. Aristotle’s expectations for female characters reflect his historical context."
+        },
+        {
+          "title": "III. Likeness",
+          "short": "17–19 min · slide 11",
+          "refs": [
+            {
+              "label": "Doctor Manhattan · Mars conversation",
+              "quote": "And the universe will not even notice.",
+              "source": "watch",
+              "question": "Why “universe” rather than “Earth”?",
+              "annotation": "Cosmic scale shifts the frame of value away from the human. The language can suggest emotional distance without explicitly naming it.",
+              "kind": "Extract in supplied slides"
+            }
+          ],
+          "context": "In Chapter 9 Laurie tries to persuade Manhattan to return to Earth. The supplied slide image is from Chapter 4; it is not a visual record of this conversation.",
+          "interpretation": "Recognisability is an accessible modern teaching extension of likeness, not its only scholarly meaning. An extraordinary character can reveal familiar emotional conflicts.",
+          "task": "What would change if Manhattan said “Earth” instead of “universe”?",
+          "teacher": "Distinguish the quote’s words from a psychological inference. Discuss human recognisability as an interpretive extension.",
+          "setup": "On Mars, Laurie asks Doctor Manhattan to help save human lives. He responds from a cosmic perspective."
+        },
+        {
+          "title": "IV. Consistency",
+          "short": "19–22 min · slide 12",
+          "refs": [
+            {
+              "label": "Aristotle · Chapter 15",
+              "quote": "consistently inconsistent",
+              "source": "15",
+              "question": "Can a contradiction be coherent?",
+              "annotation": "Consistency is intelligibility of the portrayal, not predictability or lack of change.",
+              "kind": "Short quotation"
+            },
+            {
+              "label": "Doctor Manhattan · later in Chapter 9",
+              "quote": "Thermodynamic miracles",
+              "source": "watch",
+              "question": "Why retain scientific diction as his attitude changes?",
+              "annotation": "His scientific frame remains recognisable even as he reconsiders the significance of human life.",
+              "kind": "Extract in supplied slides"
+            }
+          ],
+          "context": "Compare Oedipus (intelligence / ignorance), Sivagami (responsibility / authoritarianism), Manhattan (cosmic knowledge / emotional distance). These are proposed readings, not exhaustive traits.",
+          "interpretation": "A character’s strengths and vulnerabilities may form meaningful relationships. A changed conclusion can be expressed in a consistent voice.",
+          "task": "Choose a character. What two qualities seem to conflict, and why do they fit together?",
+          "teacher": "Transition directly to Character Lab before minute 22. Keep the task visible during the five-minute sprint.",
+          "setup": "A character can change without becoming a completely different person. Manhattan reconsiders the value of human life."
+        }
+      ],
+      "fields": [
+        {
+          "id": "name",
+          "label": "Character name",
+          "placeholder": "Give your character a name",
+          "required": true
+        },
+        {
+          "id": "power",
+          "label": "1. Power / strength",
+          "placeholder": "What can they do especially well?",
+          "required": true
+        },
+        {
+          "id": "desire",
+          "label": "2. Desire",
+          "placeholder": "What do they really want?",
+          "required": true
+        },
+        {
+          "id": "vulnerability",
+          "label": "3. Vulnerability",
+          "placeholder": "What can their strength not solve?",
+          "required": true
+        },
+        {
+          "id": "choice",
+          "label": "4. Choice",
+          "placeholder": "What difficult decision must they make?",
+          "required": true
+        }
+      ],
+      "quiz": [
+        {
+          "q": "Which example reveals character indirectly?",
+          "options": [
+            "She was compassionate.",
+            "She gives away the money for her only meal.",
+            "The narrator labels her generous."
+          ],
+          "answer": 1,
+          "why": "An action allows inference rather than explicitly naming a trait."
+        },
+        {
+          "q": "What is hamartia in the teaching context?",
+          "options": [
+            "A fifth Chapter 15 principle",
+            "A requirement to be wicked",
+            "An error, not necessarily an inherent defect"
+          ],
+          "answer": 2,
+          "why": "Chapter 13 concerns tragic error; the four character considerations are in Chapter 15."
+        },
+        {
+          "q": "What does consistency require?",
+          "options": [
+            "Never changing",
+            "Intelligible behaviour, including contradictions",
+            "Conforming to every social expectation"
+          ],
+          "answer": 1,
+          "why": "A change can be credible if the work establishes its coherence."
+        },
+        {
+          "q": "Why does “thermodynamic miracles” matter?",
+          "options": [
+            "It retains Manhattan’s scientific voice while his attitude shifts",
+            "It proves Aristotle wrote about science fiction",
+            "It means character can never develop"
+          ],
+          "answer": 0,
+          "why": "The expression links a changed outlook to a recognisable mode of speech."
+        }
+      ],
+      "quotes": [
+        {
+          "quote": "what a personage says or does reveals a certain moral purpose",
+          "source": "15",
+          "label": "Goodness · speech and action",
+          "annotation": "What someone chooses to do or say helps us infer what they value."
+        },
+        {
+          "quote": "some error of judgement",
+          "source": "13",
+          "label": "Hamartia",
+          "annotation": "A tragic error need not arise from wickedness; this is a plot-related concept, not a fifth character principle."
+        },
+        {
+          "quote": "The second point is to make them appropriate.",
+          "source": "15",
+          "label": "Appropriateness",
+          "annotation": "Ask what makes a portrayal fitting, while questioning Aristotle’s historical gender and status assumptions."
+        },
+        {
+          "quote": "make them like the reality",
+          "source": "15",
+          "label": "Likeness",
+          "annotation": "Likeness is debated; recognisable human experience is one introductory extension."
+        },
+        {
+          "quote": "consistently inconsistent",
+          "source": "15",
+          "label": "Consistency",
+          "annotation": "Contradictory behaviour can be coherent if it makes sense within the work."
+        }
+      ],
+      "activity": "create",
+      "activityTitle": "Create a character",
+      "model": "Power: read minds.\nDesire: be loved freely.\nVulnerability: knowledge cannot guarantee trust.\nChoice: respect a loved one’s request for privacy.",
+      "activityHelp": "Create an ordinary person or a superhero. A phrase or two in each box is enough. All fields are required.",
+      "options": [
+        "Goodness — what they value",
+        "Appropriateness — what fits or challenges expectations",
+        "Likeness — what feels recognisable",
+        "Consistency — what makes their choices believable"
+      ],
+      "timer": 300,
+      "activityHeading": "Create someone who has never existed.",
+      "activityLabel": "CHARACTER LAB",
+      "quickLabel": "Character Lab",
+      "requirePrinciple": true
+    },
+    "plot": {
+      "name": "Plot",
+      "greek": "Mythos",
+      "desc": "How events fit together.",
+      "question": "How does the arrangement of action produce meaning?",
+      "topics": [
+        {
+          "title": "Unity and causality",
+          "short": "Chapters 6–8",
+          "refs": [
+            {
+              "label": "Aristotle · Chapter 6",
+              "quote": "the combination of the incidents",
+              "source": "6",
+              "question": "What is the difference between incident and arrangement?",
+              "annotation": "Plot connects events as an intelligible whole. Chronological summary alone does not establish how an incident matters.",
+              "kind": "Short quotation"
+            }
+          ],
+          "context": "In Chapters 6–8 Aristotle prioritises action and the unity of a whole, with a beginning, middle and end.",
+          "interpretation": "Removing an incident that is integral to the whole should change the structure.",
+          "task": "Put the events in order. Which event leads to another?",
+          "teacher": "Distinguish action as structured from a character’s biography.",
+          "setup": "A plague leads Oedipus to investigate a murder and discover his own identity."
+        },
+        {
+          "title": "Recognition and reversal",
+          "short": "Chapter 11",
+          "refs": [
+            {
+              "label": "Oedipus · investigation",
+              "quote": "The search for Laius’s killer leads Oedipus to recognise his own identity.",
+              "source": "jebb",
+              "question": "How does an investigation become self-discovery?",
+              "annotation": "Teaching synopsis, not dialogue. Recognition is a movement from ignorance to knowledge; reversal is a change to the contrary in the action.",
+              "kind": "Teaching paraphrase"
+            }
+          ],
+          "context": "Chapter 11 distinguishes recognition and reversal. They can coincide, as in Oedipus.",
+          "interpretation": "The audience may recognise the truth before the protagonist; that difference can produce dramatic irony.",
+          "task": "What would change if the audience learned the truth earlier?",
+          "teacher": "Avoid identifying every surprise as an Aristotelian reversal.",
+          "setup": "Imagine learning the answer before the investigation begins."
+        }
+      ],
+      "fields": [
+        {
+          "id": "claim",
+          "label": "1. Your idea",
+          "placeholder": "What do you think the story is doing?"
+        },
+        {
+          "id": "evidence",
+          "label": "2. A detail",
+          "placeholder": "Which words, action or performance detail supports it?"
+        },
+        {
+          "id": "reasoning",
+          "label": "3. Why it matters",
+          "placeholder": "How does the detail support your idea?"
+        }
+      ],
+      "quiz": [
+        {
+          "q": "Plot refers primarily to…",
+          "options": [
+            "An arrangement of incidents",
+            "A list of traits",
+            "The cost of a set"
+          ],
+          "answer": 0,
+          "why": "The arrangement of action is central."
+        },
+        {
+          "q": "Recognition is…",
+          "options": [
+            "A musical motif",
+            "A movement from ignorance to knowledge",
+            "A costume change"
+          ],
+          "answer": 1,
+          "why": "Recognition concerns discovery within action."
+        }
+      ],
+      "quotes": [
+        {
+          "quote": "the combination of the incidents",
+          "source": "6",
+          "label": "What plot is",
+          "annotation": "Plot is how events are connected, not just a list of events."
+        },
+        {
+          "quote": "Now a whole is that which has beginning, middle, and end.",
+          "source": "7",
+          "label": "A complete action",
+          "annotation": "The parts form an intelligible whole."
+        },
+        {
+          "quote": "must represent one action, a complete whole",
+          "source": "8",
+          "label": "Unity",
+          "annotation": "A single central action is not the same as a single main character."
+        }
+      ],
+      "activity": "argument",
+      "activityTitle": "Build an argument",
+      "model": "Make a claim, point to a precise detail, then explain why that detail supports your claim.",
+      "activityHelp": "Try one sentence in each box. There is no single correct interpretation.",
+      "activityHeading": "From observation to argument",
+      "activityLabel": "WRITING LAB",
+      "quickLabel": "Build an argument"
+    },
+    "thought": {
+      "name": "Thought",
+      "greek": "Dianoia",
+      "desc": "Ideas and arguments expressed through speech.",
+      "question": "How do stories make ideas contend?",
+      "topics": [
+        {
+          "title": "Arguments in speech",
+          "short": "Chapters 6 and 19",
+          "refs": [
+            {
+              "label": "Aristotle · Chapter 6",
+              "quote": "proving or disproving some particular point",
+              "source": "6",
+              "question": "What is being argued rather than merely described?",
+              "annotation": "Thought is shown through reasoning; character is the moral purpose revealed by choices. One utterance may illuminate both.",
+              "kind": "Short quotation"
+            }
+          ],
+          "context": "Chapter 19 connects the treatment of thought with rhetoric.",
+          "interpretation": "A speech can represent an argument without requiring the audience to endorse it.",
+          "task": "What is the speaker trying to persuade someone to believe?",
+          "teacher": "Ask students to distinguish character intention from the proposition being advanced.",
+          "setup": "A character’s speech may try to persuade someone, not just express a personality."
+        },
+        {
+          "title": "Competing values",
+          "short": "Comparative reading",
+          "refs": [
+            {
+              "label": "Sivagami · succession decision",
+              "quote": "That is the difference between a soldier and a king.",
+              "source": "film",
+              "question": "What account of kingship is implied?",
+              "annotation": "The contrast implies a standard for legitimate rule; the preceding narrative supplies its rationale.",
+              "kind": "Instructor’s English rendering"
+            },
+            {
+              "label": "Manhattan · perspective",
+              "quote": "And the universe will not even notice.",
+              "source": "watch",
+              "question": "What premise makes this claim possible?",
+              "annotation": "The claim evaluates humanity from a cosmic rather than interpersonal frame.",
+              "kind": "Extract in supplied slides"
+            }
+          ],
+          "context": "The speech contexts differ across film and graphic fiction; these are applications of Aristotle beyond Greek tragedy.",
+          "interpretation": "Competing premises can generate a conflict of ideas, even when both speakers are sincere.",
+          "task": "Write two different views of responsibility. Give one reason for each.",
+          "teacher": "Do not treat a character’s assertion as the author’s belief.",
+          "setup": "Sivagami and Manhattan speak from very different ideas about human responsibility."
+        }
+      ],
+      "fields": [
+        {
+          "id": "claim",
+          "label": "1. Your idea",
+          "placeholder": "What do you think the story is doing?"
+        },
+        {
+          "id": "evidence",
+          "label": "2. A detail",
+          "placeholder": "Which words, action or performance detail supports it?"
+        },
+        {
+          "id": "reasoning",
+          "label": "3. Why it matters",
+          "placeholder": "How does the detail support your idea?"
+        }
+      ],
+      "quiz": [
+        {
+          "q": "Thought is most directly concerned with…",
+          "options": [
+            "Stage lighting",
+            "Arguments and propositions",
+            "A chorus melody"
+          ],
+          "answer": 1,
+          "why": "Thought concerns what speech argues or establishes."
+        },
+        {
+          "q": "A character’s belief automatically equals the author’s belief.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": 1,
+          "why": "Represented speech can be contested by the work."
+        }
+      ],
+      "quotes": [
+        {
+          "quote": "proving or disproving some particular point",
+          "source": "6",
+          "label": "Thought in speech",
+          "annotation": "What is a character trying to argue or establish?"
+        },
+        {
+          "quote": "in every effort to prove or disprove, to arouse emotion",
+          "source": "19",
+          "label": "Persuasion",
+          "annotation": "Speech can persuade or move an audience."
+        }
+      ],
+      "activity": "argument",
+      "activityTitle": "Build an argument",
+      "model": "Make a claim, point to a precise detail, then explain why that detail supports your claim.",
+      "activityHelp": "Try one sentence in each box. There is no single correct interpretation.",
+      "activityHeading": "From observation to argument",
+      "activityLabel": "WRITING LAB",
+      "quickLabel": "Build an argument"
+    },
+    "diction": {
+      "name": "Diction",
+      "greek": "Lexis",
+      "desc": "The choice and arrangement of words.",
+      "question": "How does the choice of words change what a story does?",
+      "topics": [
+        {
+          "title": "The force of a word",
+          "short": "Chapters 6 and 19",
+          "refs": [
+            {
+              "label": "Oedipus · herdsman scene",
+              "quote": "And I of hearing; yet must I hear.",
+              "source": "jebb2",
+              "question": "What changes if “must” becomes “want to”?",
+              "annotation": "Modality changes necessity into preference; the utterance’s force changes.",
+              "kind": "Short quotation"
+            },
+            {
+              "label": "Sivagami · authority",
+              "quote": "That is my word and my word is law!",
+              "source": "film",
+              "question": "What is achieved by repetition?",
+              "annotation": "Repeating “my word” joins individual speech to institutional authority.",
+              "kind": "Instructor’s English rendering"
+            }
+          ],
+          "context": "Aristotle treats diction as verbal expression; Chapter 19 discusses forms of utterance. Translation choices also affect close reading.",
+          "interpretation": "A tiny verbal substitution may change the representation of agency, urgency or power.",
+          "task": "Change one word. How does the meaning or tone change?",
+          "teacher": "Use the supplied translations as classroom texts; note that the analysis applies to the English wording.",
+          "setup": "Even one word can change the effect of a sentence."
+        },
+        {
+          "title": "Voice and metaphor",
+          "short": "Chapter 22",
+          "refs": [
+            {
+              "label": "Doctor Manhattan · scientific register",
+              "quote": "Thermodynamic miracles",
+              "source": "watch",
+              "question": "What tension exists between science and wonder?",
+              "annotation": "The phrase brings together scientific register and a language of exceptional wonder.",
+              "kind": "Extract in supplied slides"
+            }
+          ],
+          "context": "Chapter 22 addresses clarity, unusual vocabulary and metaphor. The graphic novel is a contemporary comparison, not an ancient example.",
+          "interpretation": "Diction can mark a distinctive voice; the same idea in ordinary language may produce a different effect.",
+          "task": "Say the same idea in two different ways. What changes?",
+          "teacher": "Do not assume unusual language is always better.",
+          "setup": "Manhattan expresses his changing view of life through scientific language."
+        }
+      ],
+      "fields": [
+        {
+          "id": "claim",
+          "label": "1. Your idea",
+          "placeholder": "What do you think the story is doing?"
+        },
+        {
+          "id": "evidence",
+          "label": "2. A detail",
+          "placeholder": "Which words, action or performance detail supports it?"
+        },
+        {
+          "id": "reasoning",
+          "label": "3. Why it matters",
+          "placeholder": "How does the detail support your idea?"
+        }
+      ],
+      "quiz": [
+        {
+          "q": "Changing “must” to “want to” primarily changes…",
+          "options": [
+            "The modal force of the line",
+            "The number of scenes",
+            "The costume"
+          ],
+          "answer": 0,
+          "why": "Modality affects the representation of necessity."
+        },
+        {
+          "q": "Diction includes…",
+          "options": [
+            "Only difficult words",
+            "Verbal choices and expression",
+            "Only stage music"
+          ],
+          "answer": 1,
+          "why": "Diction concerns expression through words."
+        }
+      ],
+      "quotes": [
+        {
+          "quote": "the expression of their thoughts in words",
+          "source": "6",
+          "label": "Expression",
+          "annotation": "How does the particular wording produce meaning?"
+        },
+        {
+          "quote": "The perfection of Diction is for it to be at once clear and not mean.",
+          "source": "22",
+          "label": "Clarity and distinction",
+          "annotation": "Here “mean” suggests low or commonplace style, not cruelty."
+        }
+      ],
+      "activity": "argument",
+      "activityTitle": "Build an argument",
+      "model": "Make a claim, point to a precise detail, then explain why that detail supports your claim.",
+      "activityHelp": "Try one sentence in each box. There is no single correct interpretation.",
+      "activityHeading": "From observation to argument",
+      "activityLabel": "WRITING LAB",
+      "quickLabel": "Build an argument"
+    },
+    "song": {
+      "name": "Song",
+      "greek": "Melos",
+      "desc": "Music and the chorus in performance.",
+      "question": "What can a chorus or melody contribute to tragic action?",
+      "topics": [
+        {
+          "title": "The chorus as participant",
+          "short": "Chapters 6, 12 and 18",
+          "refs": [
+            {
+              "label": "Aristotle · Chapter 18",
+              "quote": "The chorus should participate in the dramatic whole.",
+              "source": "18",
+              "question": "What is lost if the chorus is merely decorative?",
+              "annotation": "Teaching paraphrase: Aristotle wants the chorus to contribute to action, rather than supply disconnected interludes.",
+              "kind": "Teaching paraphrase"
+            }
+          ],
+          "context": "Greek tragedy included sung choral passages. Aristotle discusses chorus participation in Chapter 18; melody is one of the six elements in Chapter 6.",
+          "interpretation": "A chorus can express communal fear, hope or judgment, altering how the audience understands individual action.",
+          "task": "Write two short lines that the citizens of Thebes might sing.",
+          "teacher": "Separate lyric words from the musical performance; the original music of Oedipus is not being reconstructed.",
+          "setup": "In Greek tragedy the chorus sings and comments on the action."
+        },
+        {
+          "title": "Sound and interpretation",
+          "short": "Modern extension",
+          "refs": [
+            {
+              "label": "Original teaching scenario",
+              "quote": "A ruler enters. A chorus speaks the same words with either a steady or a hesitant rhythm.",
+              "source": "demo",
+              "question": "How might rhythm change our expectation?",
+              "annotation": "This is a constructed experiment, not a historical reconstruction or quotation.",
+              "kind": "Classroom example"
+            }
+          ],
+          "context": "Film scores and performance sound are modern analogies to melody, not direct equivalents of the ancient chorus.",
+          "interpretation": "Musical choices can complicate rather than merely amplify the stated meaning.",
+          "task": "Imagine the same entrance with calm music and tense music. What changes?",
+          "teacher": "Use voice or tapping; do not require audio equipment.",
+          "setup": "The same words can feel different when spoken or sung with a different rhythm."
+        }
+      ],
+      "fields": [
+        {
+          "id": "claim",
+          "label": "1. Your idea",
+          "placeholder": "What do you think the story is doing?"
+        },
+        {
+          "id": "evidence",
+          "label": "2. A detail",
+          "placeholder": "Which words, action or performance detail supports it?"
+        },
+        {
+          "id": "reasoning",
+          "label": "3. Why it matters",
+          "placeholder": "How does the detail support your idea?"
+        }
+      ],
+      "quiz": [
+        {
+          "q": "Aristotle’s preferred chorus should…",
+          "options": [
+            "Be disconnected from the action",
+            "Contribute to the dramatic whole",
+            "Replace every actor"
+          ],
+          "answer": 1,
+          "why": "Chapter 18 values participation in the action."
+        },
+        {
+          "q": "A modern film score is…",
+          "options": [
+            "Identical to ancient Greek choral performance",
+            "A useful analogy with limits",
+            "Not open to literary analysis"
+          ],
+          "answer": 1,
+          "why": "The medium and historical conventions differ."
+        }
+      ],
+      "quotes": [
+        {
+          "quote": "the greatest of the pleasurable accessories",
+          "source": "6",
+          "label": "Melody",
+          "annotation": "Music is an important pleasurable component of tragedy."
+        },
+        {
+          "quote": "it should be an integral part of the whole",
+          "source": "18",
+          "label": "The chorus",
+          "annotation": "The chorus should belong to the dramatic action, not merely interrupt it."
+        }
+      ],
+      "activity": "argument",
+      "activityTitle": "Build an argument",
+      "model": "Make a claim, point to a precise detail, then explain why that detail supports your claim.",
+      "activityHelp": "Try one sentence in each box. There is no single correct interpretation.",
+      "activityHeading": "From observation to argument",
+      "activityLabel": "WRITING LAB",
+      "quickLabel": "Build an argument"
+    },
+    "spectacle": {
+      "name": "Spectacle",
+      "greek": "Opsis",
+      "desc": "What the audience sees on stage.",
+      "question": "How do visual choices affect interpretation without replacing the action?",
+      "topics": [
+        {
+          "title": "Staging and action",
+          "short": "Chapter 6",
+          "refs": [
+            {
+              "label": "Aristotle · Chapter 6",
+              "quote": "Spectacle can attract an audience, but is less central to the poet’s art than plot.",
+              "source": "6",
+              "question": "Can a powerful story survive without elaborate visuals?",
+              "annotation": "Teaching paraphrase. Aristotle ranks spectacle lower and notes that tragedy can have its effect without performance.",
+              "kind": "Teaching paraphrase"
+            }
+          ],
+          "context": "The ancient theatre, actors’ appearance and staging are distinct from contemporary cinema or comics.",
+          "interpretation": "Visual design may contribute to interpretation, but impressive effects do not guarantee a coherent tragedy.",
+          "task": "Imagine a ruler entering alone, then surrounded by others. What changes?",
+          "teacher": "Use a simple spatial diagram, not a claimed reconstruction.",
+          "setup": "Consider how a ruler’s entrance might look to an audience."
+        },
+        {
+          "title": "Visual framing",
+          "short": "Modern extension",
+          "refs": [
+            {
+              "label": "Original teaching scenario",
+              "quote": "One ruler is framed alone in a vast space; another is surrounded by petitioners.",
+              "source": "demo",
+              "question": "What does scale suggest?",
+              "annotation": "A hypothetical visual contrast. Isolation or responsibility may be plausible inferences, but framing alone cannot establish motivation.",
+              "kind": "Classroom example"
+            }
+          ],
+          "context": "The slide deck includes a Watchmen Chapter 4 illustration and a Sivagami still; they are illustrative, not evidence for the precise Chapter 9 or succession dialogue scenes.",
+          "interpretation": "Comics and film use visual composition differently from a live stage. Compare without treating these media as identical.",
+          "task": "Sketch or describe two ways to frame the same scene. Which detail matters most?",
+          "teacher": "Avoid equating spectacle with special effects alone.",
+          "setup": "Imagine the same event shown in two different visual arrangements."
+        }
+      ],
+      "fields": [
+        {
+          "id": "claim",
+          "label": "1. Your idea",
+          "placeholder": "What do you think the story is doing?"
+        },
+        {
+          "id": "evidence",
+          "label": "2. A detail",
+          "placeholder": "Which words, action or performance detail supports it?"
+        },
+        {
+          "id": "reasoning",
+          "label": "3. Why it matters",
+          "placeholder": "How does the detail support your idea?"
+        }
+      ],
+      "quiz": [
+        {
+          "q": "For Aristotle, spectacle is…",
+          "options": [
+            "The only source of tragic effect",
+            "A visual component, ranked below plot",
+            "Another word for moral purpose"
+          ],
+          "answer": 1,
+          "why": "Chapter 6 prioritises action and plot."
+        },
+        {
+          "q": "A visual framing supports an interpretation when…",
+          "options": [
+            "We explain how a visible feature contributes",
+            "We invent an unseen event",
+            "We treat every image as historical evidence"
+          ],
+          "answer": 0,
+          "why": "Reason from visible evidence, with qualifications."
+        }
+      ],
+      "quotes": [
+        {
+          "quote": "stage-appearance of the actors",
+          "source": "6",
+          "label": "What the audience sees",
+          "annotation": "Stage appearance is part of performance."
+        },
+        {
+          "quote": "the least artistic of all the parts",
+          "source": "6",
+          "label": "Aristotle’s ranking",
+          "annotation": "Aristotle ranks spectacle lowest in relation to the poet’s craft; modern visual storytelling may invite us to question that ranking."
+        }
+      ],
+      "activity": "argument",
+      "activityTitle": "Build an argument",
+      "model": "Make a claim, point to a precise detail, then explain why that detail supports your claim.",
+      "activityHelp": "Try one sentence in each box. There is no single correct interpretation.",
+      "activityHeading": "From observation to argument",
+      "activityLabel": "WRITING LAB",
+      "quickLabel": "Build an argument"
+    }
+  },
+  "sources": {
+    "6": {
+      "label": "Aristotle, Poetics, Chapter 6 · Ingram Bywater (1909)",
+      "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0086.tlg034.bywater1909-eng1:6/",
+      "note": "Ingram Bywater, Aristotle on the Art of Poetry (Oxford, 1909), Perseus Digital Library transcription; consult the printed edition for OCR-sensitive wording."
+    },
+    "7": {
+      "label": "Aristotle, Poetics, Chapter 7 · Ingram Bywater (1909)",
+      "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0086.tlg034.bywater1909-eng1:7/",
+      "note": "Ingram Bywater, Aristotle on the Art of Poetry (Oxford, 1909), Perseus Digital Library transcription; consult the printed edition for OCR-sensitive wording."
+    },
+    "8": {
+      "label": "Aristotle, Poetics, Chapter 8 · Ingram Bywater (1909)",
+      "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0086.tlg034.bywater1909-eng1:8/",
+      "note": "Ingram Bywater, Aristotle on the Art of Poetry (Oxford, 1909), Perseus Digital Library transcription; consult the printed edition for OCR-sensitive wording."
+    },
+    "11": {
+      "label": "Aristotle, Poetics, Chapter 11 · Ingram Bywater (1909)",
+      "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0086.tlg034.bywater1909-eng1:11/",
+      "note": "Ingram Bywater, Aristotle on the Art of Poetry (Oxford, 1909), Perseus Digital Library transcription; consult the printed edition for OCR-sensitive wording."
+    },
+    "12": {
+      "label": "Aristotle, Poetics, Chapter 12 · Ingram Bywater (1909)",
+      "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0086.tlg034.bywater1909-eng1:12/",
+      "note": "Ingram Bywater, Aristotle on the Art of Poetry (Oxford, 1909), Perseus Digital Library transcription; consult the printed edition for OCR-sensitive wording."
+    },
+    "13": {
+      "label": "Aristotle, Poetics, Chapter 13 · Ingram Bywater (1909)",
+      "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0086.tlg034.bywater1909-eng1:13/",
+      "note": "Ingram Bywater, Aristotle on the Art of Poetry (Oxford, 1909), Perseus Digital Library transcription; consult the printed edition for OCR-sensitive wording."
+    },
+    "15": {
+      "label": "Aristotle, Poetics, Chapter 15 · Ingram Bywater (1909)",
+      "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0086.tlg034.bywater1909-eng1:15/",
+      "note": "Ingram Bywater, Aristotle on the Art of Poetry (Oxford, 1909), Perseus Digital Library transcription; consult the printed edition for OCR-sensitive wording."
+    },
+    "18": {
+      "label": "Aristotle, Poetics, Chapter 18 · Ingram Bywater (1909)",
+      "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0086.tlg034.bywater1909-eng1:18/",
+      "note": "Ingram Bywater, Aristotle on the Art of Poetry (Oxford, 1909), Perseus Digital Library transcription; consult the printed edition for OCR-sensitive wording."
+    },
+    "19": {
+      "label": "Aristotle, Poetics, Chapter 19 · Ingram Bywater (1909)",
+      "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0086.tlg034.bywater1909-eng1:19/",
+      "note": "Ingram Bywater, Aristotle on the Art of Poetry (Oxford, 1909), Perseus Digital Library transcription; consult the printed edition for OCR-sensitive wording."
+    },
+    "22": {
+      "label": "Aristotle, Poetics, Chapter 22 · Ingram Bywater (1909)",
+      "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0086.tlg034.bywater1909-eng1:22/",
+      "note": "Ingram Bywater, Aristotle on the Art of Poetry (Oxford, 1909), Perseus Digital Library transcription; consult the printed edition for OCR-sensitive wording."
+    },
+    "jebb": {
+      "label": "Sophocles, Oedipus the King · R. C. Jebb (1917 text)",
+      "url": "https://en.wikisource.org/wiki/Tragedies_of_Sophocles_(Jebb_1917)/Oedipus_the_King"
+    },
+    "jebb2": {
+      "label": "Sophocles, Oedipus the King · Jebb, Modern Translation Project",
+      "url": "https://moderntranslationproject.com/sophocles/oedipus-the-king/jebb/text/"
+    },
+    "film": {
+      "label": "S. S. Rajamouli, Baahubali: The Beginning (2015) and The Conclusion (2017)",
+      "note": "Dialogue follows the instructor’s supplied slide renderings; verify against the chosen film edition. The film still is illustrative, not evidence of the exact speech."
+    },
+    "watch": {
+      "label": "Alan Moore, Dave Gibbons and John Higgins, Watchmen (DC Comics, 1986–87), Chapter 9, “The Darkness of Mere Being”",
+      "note": "Short quotations supplied in the lecture materials; consult the original graphic novel. No new dialogue or panel reproduction."
+    },
+    "demo": {
+      "label": "Dr Deepak, JSLH Demo Notes and illustrated slide deck (provided teaching materials)",
+      "note": "Character examples, lesson timing, teaching prompts and original classroom exercise."
+    }
+  },
+  "schema": "reading-lab-2",
+  "lessonId": "poetics-intro",
+  "brand": "POETICS LAB",
+  "unit": "INTRODUCTION TO LITERARY STUDIES",
+  "title": "What Makes Stories Work?",
+  "byline": "Aristotle · Poetics · Dr Deepak",
+  "navigation": "Six elements of tragedy",
+  "defaultModule": "character",
+  "central": "How do storytellers turn imagination into meaningful experience?",
+  "order": [
+    "plot",
+    "character",
+    "thought",
+    "diction",
+    "song",
+    "spectacle"
+  ],
+  "guide": {
+    "duration": "30-minute demo · Character only",
+    "outcomes": [
+      "Identify the six elements of tragedy.",
+      "Interpret a character using words or actions as evidence.",
+      "Create a character with a strength, desire, limitation and difficult choice."
+    ],
+    "plan": [
+      {
+        "time": "00–08",
+        "text": "Slides 1–5: storytelling, Athens and the six elements."
+      },
+      {
+        "time": "08–22",
+        "text": "Slides 6–12: close reading and the four character principles; use Reading Desk if helpful."
+      },
+      {
+        "time": "22–27",
+        "text": "Slide 13: share the activity link in the meeting chat. Students complete the character name, four short prompts and one literary idea, then submit. Allow the full five minutes."
+      },
+      {
+        "time": "27–29",
+        "text": "Invite one or two participants to share their character and explain a choice orally. Ask the class what makes the character convincing."
+      },
+      {
+        "time": "29–30",
+        "text": "Return to the six elements and conclude."
+      }
+    ],
+    "rubric": "Strength and desire (3) · meaningful vulnerability (2) · difficult choice (3) · connection to a literary idea and coherence (2). Discuss choices orally.",
+    "note": "The supplied slides still include dialogue, reflection and an exit ticket. This revised web exercise deliberately does not require those; skip them orally or update the slides."
+  },
+  "method": "Aristotle quotations are separate from examples and teaching interpretations. Character follows the supplied teaching demo. The other elements extend it. Watchmen and Baahubali wording follows the supplied teaching materials; verify against the original editions. External reference links need internet. The core lab runs offline."
+}</script><script>'use strict';
+const $=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const plain=v=>v!==null&&typeof v==='object'&&!Array.isArray(v), own=(v,k)=>Object.prototype.hasOwnProperty.call(v,k), validId=x=>typeof x==='string'&&/^[a-zA-Z][a-zA-Z0-9_-]{0,79}$/.test(x)&&!['constructor','prototype','__proto__'].includes(x), text=x=>typeof x==='string';
+const uid=()=>globalThis.crypto?.randomUUID?.()||'p-'+Date.now()+'-'+Math.random().toString(36).slice(2), json=x=>JSON.stringify(x,null,2).replace(/</g,'\\u003c');
+const initialTemplate='<!doctype html>\n'+document.documentElement.outerHTML;
+let D=JSON.parse($('lesson-data').textContent), M=D.modules, order=D.order, element=D.defaultModule, topic=0, teacher=false, projection=false, showB=false, argElement=element, seconds=300, timer=null, deadline=0, storageOK=true;
+function fingerprint(d){let s=JSON.stringify(d),h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return d.lessonId+'-'+(h>>>0).toString(16)}
+let version=fingerprint(D);const blank=()=>({id:uid(),participant:'',notes:{},arguments:{},principles:{},quizzes:{}});let work=blank(),records=[];
+function persist(){try{localStorage.setItem('reading-lab:'+version+':draft',JSON.stringify(work));localStorage.setItem('reading-lab:'+version+':records',JSON.stringify(records));storageOK=true}catch(e){storageOK=false}}
+function read(){work=blank();records=[];try{let w=JSON.parse(localStorage.getItem('reading-lab:'+version+':draft')||'null');if(w&&validPayload({...w,schema:'reading-lab-participant-2',lesson:version},false))work=w;let r=JSON.parse(localStorage.getItem('reading-lab:'+version+':records')||'[]');if(Array.isArray(r))records=r.filter(x=>validPayload(x,true));storageOK=true}catch(e){storageOK=false}}
+function localMsg(){return storageOK?'Saved on this device.':'Local saving unavailable. Export before closing.'}
+function sourceLine(id){const s=D.sources[id];if(!s)return '';return '<span class="sourceLine">'+esc(s.label)+(s.url?' · <a href="'+esc(s.url)+'" target="_blank" rel="noopener noreferrer">Read source ↗</a>':'')+'</span>'}
+function openDialog(id){if(!$(id).open)$(id).showModal()}
+function download(filename,content,type){const u=URL.createObjectURL(new Blob([content],{type})),a=document.createElement('a');a.href=u;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1500)}
+const current=()=>M[element].topics[topic], noteKey=()=>element+':'+topic;
+function go(k,i=0){element=k;topic=Math.max(0,Math.min(i,M[k].topics.length-1));showB=false;render()}
+function quoteCard(q){return '<article class="quoteCard"><div class="eyebrow">'+esc(q.label)+'</div><blockquote class="quote">“'+esc(q.quote)+'”</blockquote>'+sourceLine(q.source)+(q.annotation?'<details><summary>In simple words</summary><p class="help">'+esc(q.annotation)+'</p></details>':'')+'</article>'}
+function renderDesk(){$('deskIntro').textContent='Read the original words. Open “In simple words” only if you need help.';$('excerpts').innerHTML=M[element].quotes.map(quoteCard).join('')||'<p class="help">No primary extracts added yet.</p>';$('quoteIndex').innerHTML=order.map(k=>'<details><summary>'+esc(M[k].name)+' · '+M[k].quotes.length+' extracts</summary>'+M[k].quotes.map(quoteCard).join('')+'</details>').join('')}
+function renderExamples(){let t=current(),reveal=t.revealAfterFirst&&!showB,refs=reveal?t.refs.slice(0,1):t.refs;$('visual').innerHTML=refs.map(r=>'<article class="case"><div class="eyebrow">'+esc(r.label)+(r.kind?' · '+esc(r.kind):'')+'</div><p class="quote">'+esc(r.quote)+'</p>'+sourceLine(r.source)+'<p><strong>'+esc(r.question)+'</strong></p>'+(r.annotation?'<details><summary>Need a hint?</summary><p class="help">'+esc(r.annotation)+'</p></details>':'')+'</article>').join('')+(reveal?'<button class="primary" id="revealB">Reveal the second example →</button>':'');if($('revealB'))$('revealB').onclick=()=>{showB=true;renderExamples()}}
+function render(){const m=M[element],t=current();document.title=D.title+' | Literary Reading Lab';for(let [id,val] of Object.entries({brand:D.brand,unit:D.unit,title:D.title,byline:D.byline,central:D.central,navTitle:D.navigation,stageIndex:'MODULE '+(order.indexOf(element)+1)+' OF '+order.length+' · TOPIC '+(topic+1)+' OF '+m.topics.length,stageTitle:m.name,stageTime:t.short||'',stageIntro:m.desc,setup:t.setup||'',context:t.context,prompt:t.title,task:t.task,scaffold:t.interpretation,teacherNote:t.teacher}))$(id).textContent=val||'';
+$('nav').innerHTML=order.map((k,i)=>'<button data-element="'+esc(k)+'" class="'+(k===element?'active':'')+'" '+(k===element?'aria-current="page"':'')+'><span class="num">'+String(i+1).padStart(2,'0')+'</span><strong>'+esc(M[k].name)+'</strong></button>').join('');$('nav').querySelectorAll('button').forEach(b=>b.onclick=()=>go(b.dataset.element));$('topics').innerHTML=m.topics.map((x,i)=>'<button data-topic="'+i+'" aria-pressed="'+(i===topic)+'" class="'+(i===topic?'active':'')+'">'+esc(x.title)+'</button>').join('');$('topics').querySelectorAll('button').forEach(b=>b.onclick=()=>go(element,+b.dataset.topic));$('response').value=work.notes[noteKey()]||'';$('notesWrap').open=false;$('saveStatus').textContent='';$('scaffold').hidden=true;$('revealBtn').textContent='Show a possible reading';$('revealBtn').setAttribute('aria-expanded','false');$('prevBtn').disabled=topic===0;$('nextBtn').textContent=topic===m.topics.length-1?m.activityTitle+' →':'Next topic →';$('argumentBtn').textContent=m.activityTitle;$('quickLab').textContent=M[D.defaultModule].quickLabel||M[D.defaultModule].activityTitle;$('quizBtn').hidden=!m.quiz.length;renderExamples();renderDesk();renderMode();renderReferences()}
+function renderMode(){document.body.classList.toggle('teacherMode',teacher);document.body.classList.toggle('projection',projection);$('modeBtn').textContent=teacher?'Exit instructor mode':'Instructor mode';$('modeBtn').setAttribute('aria-pressed',String(teacher));$('projectBtn').textContent=projection?'Exit projection':'Projection';$('projectBtn').setAttribute('aria-pressed',String(projection));$('exportBtn').textContent=teacher?'Participant work / CSV':'Export my work';$('argExport').textContent='Download backup';if($('recordCount'))$('recordCount').textContent=records.length;refreshSubmitUI()}
+function showArgument(k){online.receipt=null;argElement=k;const m=M[k],a=work.arguments[k]||{},create=m.activity==='create';$('argument').classList.toggle('charLab',create);$('argParticipant').removeAttribute('aria-invalid');$('principle').removeAttribute('aria-invalid');$('argEyebrow').textContent=(m.activityLabel||'WRITING LAB')+(m.timer?' · '+Math.round(m.timer/60)+'-MINUTE CHALLENGE':' · '+m.name.toUpperCase());$('argTitle').textContent=m.activityHeading||m.activityTitle;$('argQuestion').textContent=m.activityHelp;$('argParticipant').value=work.participant;$('timerBox').hidden=!m.timer;$('principleBox').hidden=!(m.options?.length);$('principle').required=!!m.requirePrinciple;$('principle').setAttribute('aria-required',String(!!m.requirePrinciple));$('principle').innerHTML='<option value="">Choose an idea</option>'+ (m.options||[]).map(x=>'<option>'+esc(x)+'</option>').join('');$('principle').value=work.principles[k]||'';$('argFields').innerHTML=m.fields.map(f=>'<div class="'+(f.id==='name'?'span2':'')+'"><label for="field-'+esc(f.id)+'">'+esc(f.label)+'</label>'+(f.id==='name'?'<input id="field-'+esc(f.id)+'" data-field="'+esc(f.id)+'" maxlength="300" placeholder="'+esc(f.placeholder)+'">':'<textarea rows="2" id="field-'+esc(f.id)+'" data-field="'+esc(f.id)+'" maxlength="12000" placeholder="'+esc(f.placeholder)+'"></textarea>')+'</div>').join('');$('argFields').querySelectorAll('[data-field]').forEach(f=>{f.value=a[f.dataset.field]||'';f.oninput=()=>{(work.arguments[k]??={})[f.dataset.field]=f.value;persist();$('argStatus').textContent=localMsg()}});$('argFields').querySelectorAll('[data-field]').forEach(f=>{const def=m.fields.find(x=>x.id===f.dataset.field);f.required=def.required!==false;f.setAttribute('aria-required',String(f.required));f.addEventListener('input',()=>{f.removeAttribute('aria-invalid');markChanged()})});$('argParticipant').required=true;$('argParticipant').setAttribute('aria-required','true');$('argModel').textContent=m.model||'';$('argModel').parentElement.open=false;setArgStatus('');if(!$('argument').open)resetTimer();renderMode();openDialog('argument')}
+function hasWork(w,k){return Object.entries(w.notes||{}).some(([key,v])=>key.startsWith(k+':')&&String(v).trim())||M[k].fields.some(f=>String(w.arguments?.[k]?.[f.id]||'').trim())||String(w.principles?.[k]||'').trim()||Object.values(w.quizzes?.[k]?.answers||{}).some(Number.isInteger)}
+function snapshot(){return {schema:'reading-lab-participant-2',lesson:version,lessonTitle:D.title,id:work.id,participant:work.participant.trim(),exported:new Date().toISOString(),notes:structuredClone(work.notes),arguments:structuredClone(work.arguments),principles:structuredClone(work.principles),quizzes:structuredClone(work.quizzes)}}
+function validPayload(r,requireName){if(!plain(r)||r.schema!=='reading-lab-participant-2'||r.lesson!==version||!text(r.id)||r.id.length>200||!text(r.participant)||r.participant.length>100||(requireName&&!r.participant.trim()))return false;if(!['notes','arguments','principles','quizzes'].every(k=>plain(r[k])))return false;return Object.entries(r.notes).every(([k,v])=>text(v)&&v.length<=12000&&order.some(m=>M[m].topics.some((_,i)=>k===m+':'+i)))&&Object.entries(r.arguments).every(([k,v])=>own(M,k)&&plain(v)&&Object.entries(v).every(([f,x])=>M[k].fields.some(z=>z.id===f)&&text(x)&&x.length<=12000))&&Object.entries(r.principles).every(([k,v])=>own(M,k)&&text(v)&&(!v||M[k].options?.includes(v)))&&Object.entries(r.quizzes).every(([k,v])=>own(M,k)&&plain(v)&&plain(v.answers)&&plain(v.checked)&&Object.entries(v.answers).every(([i,a])=>/^\d+$/.test(i)&&M[k].quiz[+i]&&Number.isInteger(a)&&a>=0&&a<M[k].quiz[+i].options.length)&&Object.entries(v.checked).every(([i,b])=>/^\d+$/.test(i)&&M[k].quiz[+i]&&typeof b==='boolean'))}
+function saveRecord(r){let i=records.findIndex(x=>x.id===r.id);if(i>=0)records[i]=r;else records.push(r);persist();renderMode();if($('collection').open)renderRecords()}
+function capture(){if(!work.participant.trim())return 'Enter a participant code first.';if(!order.some(k=>hasWork(work,k)))return 'Write something before saving.';saveRecord(snapshot());return 'Saved '+work.participant+'. '+records.length+' participant(s) collected.'}
+function status(msg){$('argStatus').textContent=msg;$('collectionStatus').textContent=msg;$('saveStatus').textContent=msg;$('globalStatus').textContent=msg}
+function studentExport(){if($('argument').open&&!validateActivity())return;if(!work.participant.trim()){if(!$('argument').open)showArgument(element);$('argStatus').textContent='Enter your name or code before exporting.';$('argParticipant').focus();return}if(!order.some(k=>hasWork(work,k))){if(!$('argument').open)showArgument(element);$('argStatus').textContent='Write something before exporting.';return}const r=snapshot();download(D.lessonId+'-'+r.participant.replace(/[^a-z0-9_-]/gi,'_')+'-work.json',JSON.stringify(r,null,2),'application/json;charset=utf-8');status('File exported. Send it to your instructor.')}
+function csvCell(v){let s=String(v??'');if(/^[\s\u0000-\u001f]*[=+\-@]/.test(s)||/^[\t\r\n]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'}
+function score(r,k){const q=r.quizzes?.[k]||{};return M[k].quiz.reduce((n,x,i)=>n+(q.checked?.[i]&&q.answers?.[i]===x.answer?1:0),0)}
+function exportCSV(){if(work.participant.trim()&&order.some(k=>hasWork(work,k)))saveRecord(snapshot());if(!records.length){if(!$('argument').open)openCollection();status('No participant work yet. Enter a code and save work, or import student files.');return}const fields=[...new Set(order.flatMap(k=>M[k].fields.map(f=>f.id)))];const rows=[['participant','record_id','lesson','module','exported_utc',...fields.map(f=>'field_'+f),'literary_idea','reading_notes','quiz_correct','quiz_checked','quiz_total','quiz_responses']];for(const r of records)for(const k of order.filter(k=>hasWork(r,k))){const a=r.arguments[k]||{},q=r.quizzes?.[k]||{},notes=M[k].topics.map((t,i)=>[t.title,r.notes?.[k+':'+i]]).filter(x=>x[1]).map(x=>x.join(': ')).join('\n'),answers=M[k].quiz.map((x,i)=>({question:x.q,selected:x.options[q.answers?.[i]]??null,checked:!!q.checked?.[i]}));rows.push([r.participant,r.id,D.title,M[k].name,r.exported,...fields.map(f=>a[f]||''),r.principles?.[k]||'',notes,score(r,k),Object.values(q.checked||{}).filter(Boolean).length,M[k].quiz.length,JSON.stringify(answers)])}download(D.lessonId+'-participant-work.csv','\uFEFF'+rows.map(row=>row.map(csvCell).join(',')).join('\r\n'),'text/csv;charset=utf-8');status('CSV exported: '+(rows.length-1)+' row(s), '+records.length+' participant(s).')}
+function exportAction(){teacher?exportCSV():studentExport()}
+function renderRecords(){$('records').innerHTML=records.length?records.map((r,i)=>'<div class="record"><div><strong>'+esc(r.participant)+'</strong><br><small>'+esc(order.filter(k=>hasWork(r,k)).map(k=>M[k].name).join(' · '))+'</small></div><button data-delete="'+i+'">Remove</button></div>').join(''):'<p class="help">No saved participants yet.</p>';$('records').querySelectorAll('[data-delete]').forEach(b=>b.onclick=()=>{if(confirm('Remove this participant record?')){records.splice(+b.dataset.delete,1);persist();renderRecords();renderMode()}})}
+function openCollection(){renderRecords();$('collectionStatus').textContent='';openDialog('collection')}
+function newParticipant(){online.receipt=null;if(order.some(k=>hasWork(work,k))&&!records.some(r=>r.id===work.id&&JSON.stringify([r.participant,r.notes,r.arguments,r.principles,r.quizzes])===JSON.stringify([work.participant.trim(),work.notes,work.arguments,work.principles,work.quizzes]))&&!confirm('This draft has unsaved participant work. Start a new one?'))return;work=blank();persist();render();resetTimer();if($('argument').open)showArgument(argElement);status('New participant ready.')}
+async function importFiles(files){let ok=0,bad=0;for(const f of files){try{if(f.size>3000000)throw Error();const r=JSON.parse(await f.text());if(!validPayload(r,true)||!order.some(k=>hasWork(r,k)))throw Error();saveRecord(r);ok++}catch(e){bad++}}renderRecords();$('collectionStatus').textContent=ok+' imported; '+bad+' rejected (invalid file or different lesson version).'}
+function qstate(){return work.quizzes[element]??={index:0,answers:{},checked:{}}}
+function renderQuiz(){const a=M[element].quiz,s=qstate();if(!a.length)return;s.index=Math.max(0,Math.min(a.length-1,s.index||0));const item=a[s.index];$('quizTitle').textContent=M[element].name+' · Quick practice';$('quizProgress').textContent='Question '+(s.index+1)+' of '+a.length;$('quizBody').innerHTML='<h3>'+esc(item.q)+'</h3>'+item.options.map((v,i)=>'<button class="quizopt '+(s.answers[s.index]===i?'active ':'')+(s.checked[s.index]?(i===item.answer?'correct':s.answers[s.index]===i?'wrong':''):'')+'" data-opt="'+i+'" aria-pressed="'+(s.answers[s.index]===i)+'" '+(s.checked[s.index]?'disabled':'')+'>'+esc(v)+'</button>').join('');$('quizBody').querySelectorAll('button').forEach(b=>b.onclick=()=>{s.answers[s.index]=+b.dataset.opt;persist();renderQuiz()});$('quizFeedback').textContent=s.checked[s.index]?(s.answers[s.index]===item.answer?'Correct. ':'Not quite. ')+item.why:'';$('quizCheck').disabled=!!s.checked[s.index]||!Number.isInteger(s.answers[s.index]);$('quizBack').disabled=s.index===0;$('quizNext').textContent=s.index===a.length-1?'Finish':'Next →'}
+function updateClock(){$('clock').textContent=String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0');$('timerStart').textContent=timer?'Pause':seconds===0?'Start again':seconds===(M[argElement]?.timer||300)?'Start timer':'Resume';if(seconds===0)$('clock').textContent='00:00 · Time up'}
+function resetTimer(){clearInterval(timer);timer=null;seconds=M[argElement]?.timer||300;updateClock()}
+$('timerStart').onclick=()=>{if(timer){clearInterval(timer);timer=null;seconds=Math.max(0,Math.ceil((deadline-Date.now())/1000));updateClock();return}if(seconds===0)seconds=M[argElement].timer||300;deadline=Date.now()+seconds*1000;timer=setInterval(()=>{seconds=Math.max(0,Math.ceil((deadline-Date.now())/1000));if(seconds===0){clearInterval(timer);timer=null}updateClock()},250);updateClock()};$('timerReset').onclick=resetTimer;
+function renderReferences(){$('method').textContent=D.method;$('sourceList').innerHTML=Object.values(D.sources).map(s=>'<li>'+(s.url?'<a href="'+esc(s.url)+'" target="_blank" rel="noopener noreferrer">'+esc(s.label)+'</a>':'<strong>'+esc(s.label)+'</strong>')+(s.note?'<p>'+esc(s.note)+'</p>':'')+'</li>').join('');const g=D.guide;$('guideDuration').textContent=g.duration;$('outcomes').innerHTML=g.outcomes.map(x=>'<li>'+esc(x)+'</li>').join('');$('plan').innerHTML=g.plan.map(x=>'<p><strong>'+esc(x.time)+'</strong> · '+esc(x.text)+'</p>').join('');$('rubric').textContent=g.rubric;$('guideNote').textContent=g.note||''}
+// Instructor-only authoring: validate complete generic lesson structure before applying or exporting.
+function validate(d){const assert=(ok,msg)=>{if(!ok)throw Error(msg)}, strs=(o,keys)=>plain(o)&&keys.every(k=>text(o[k]));assert(strs(d,['schema','lessonId','brand','unit','title','byline','central','navigation','defaultModule','method'])&&d.schema==='reading-lab-2'&&validId(d.lessonId)&&d.title.trim(),'Provide schema reading-lab-2, a valid lessonId and lesson metadata.');assert(plain(d.modules)&&plain(d.sources)&&Array.isArray(d.order)&&d.order.length>0&&d.order.length<=40,'Provide modules, sources, and an order array (1–40 modules).');assert(d.order.every(validId)&&new Set(d.order).size===d.order.length&&Object.keys(d.modules).length===d.order.length&&d.order.every(k=>own(d.modules,k))&&d.order.includes(d.defaultModule),'Module IDs, order and defaultModule must agree.');assert(Object.entries(d.sources).every(([k,v])=>k!=='__proto__'&&strs(v,['label'])&&(!v.url||(text(v.url)&&/^https?:\/\//i.test(v.url)))&&(!v.note||text(v.note))),'Each source requires a label; links must be http(s).');const ref=(r,example)=>strs(r,['quote','source','label','annotation',...(example?['question']:[])])&&own(d.sources,r.source)&&(!r.kind||text(r.kind));for(const k of d.order){const m=d.modules[k];assert(strs(m,['name','desc','question','activity','activityTitle','activityHelp','model'])&&['create','argument'].includes(m.activity)&&['activityHeading','activityLabel','quickLabel'].every(f=>!own(m,f)||text(m[f])),k+': missing module or activity metadata.');assert(Array.isArray(m.quotes)&&m.quotes.length<=60&&m.quotes.every(r=>ref(r,false)),k+': invalid quote or source key.');assert(Array.isArray(m.topics)&&m.topics.length>0&&m.topics.length<=40&&m.topics.every(t=>strs(t,['title','context','interpretation','task','teacher'])&&(!t.short||text(t.short))&&Array.isArray(t.refs)&&t.refs.length>0&&t.refs.every(r=>ref(r,true))),k+': topics require title, context, interpretation, task, teacher and valid refs.');assert(Array.isArray(m.fields)&&m.fields.length>0&&m.fields.length<=20&&m.fields.every(f=>strs(f,['id','label','placeholder'])&&validId(f.id))&&new Set(m.fields.map(f=>f.id)).size===m.fields.length,k+': invalid or duplicate activity field IDs.');assert(Array.isArray(m.quiz)&&m.quiz.length<=50&&m.quiz.every(q=>strs(q,['q','why'])&&Array.isArray(q.options)&&q.options.length>=2&&q.options.every(text)&&Number.isInteger(q.answer)&&q.answer>=0&&q.answer<q.options.length),k+': invalid quiz; use an empty array if not needed.');assert(!m.options||(Array.isArray(m.options)&&m.options.every(text)),k+': options must be text.');assert(!m.requirePrinciple||(m.options&&m.options.length>0),k+': required literary idea needs choices.');assert(!m.timer||(Number.isInteger(m.timer)&&m.timer>=10&&m.timer<=3600),k+': timer must be 10–3600 seconds.')}const g=d.guide;assert(strs(g,['duration','rubric'])&&Array.isArray(g.outcomes)&&g.outcomes.every(text)&&Array.isArray(g.plan)&&g.plan.every(x=>strs(x,['time','text']))&&(!g.note||text(g.note)),'Guide requires duration, outcomes, plan and rubric.');return d}
+function editorData(){const v=$('lessonEdit').value;if(v.length>2000000)throw Error('Lesson JSON is too large.');return validate(JSON.parse(v))}
+function editorRun(fn){try{fn(editorData())}catch(e){$('editorStatus').textContent='Check JSON: '+e.message}}
+const starter=()=>({schema:'reading-lab-2',lessonId:'new-literary-lesson',brand:'READING LAB',unit:'LITERARY STUDIES',title:'Your new lesson',byline:'Author · text · instructor',central:'What does this text invite us to notice?',navigation:'Reading topics',defaultModule:'reading',order:['reading'],method:'Separate primary text, context and interpretation.',sources:{primary:{label:'Add author, title, edition and page/line reference',url:'',note:'Replace the example with an accurately sourced quotation.'}},modules:{reading:{name:'Close reading',desc:'Read a detail and explain its effect.',question:'How does language create meaning?',activity:'argument',activityTitle:'Build an argument',activityHelp:'One sentence per box is enough.',model:'Claim → evidence → explanation.',quotes:[{label:'Primary extract',quote:'Replace with a quotation from your text.',source:'primary',annotation:'Explain an unfamiliar term here.'}],topics:[{title:'First reading',short:'5 min',refs:[{label:'Text extract',quote:'Replace with a quotation from your text.',source:'primary',question:'Which word stands out?',annotation:'Offer a possible interpretation.'}],context:'Add relevant historical context.',interpretation:'Add a possible reading.',task:'Point to one word and explain what it suggests.',teacher:'Ask for evidence before revealing a model.'}],fields:[{id:'claim',label:'Your idea',placeholder:'What do you think?'},{id:'evidence',label:'A detail',placeholder:'Quote a word or phrase.'},{id:'reasoning',label:'Why it matters',placeholder:'Explain how the detail supports your idea.'}],quiz:[]}},guide:{duration:'Short seminar',outcomes:['Use textual evidence to support an interpretation.'],plan:[{time:'05 min',text:'Read and discuss the extract.'}],rubric:'Evidence, reasoning and clarity.',note:''}});
+$('editorBtn').onclick=()=>{$('lessonEdit').value=JSON.stringify(D,null,2);$('editorStatus').textContent='';openDialog('editor')};$('loadEditor').onclick=()=>{$('lessonEdit').value=JSON.stringify(D,null,2);$('editorStatus').textContent='Current lesson loaded.'};$('starterBtn').onclick=()=>{if(confirm('Replace the editor text with a starter? Your current lesson stays unchanged.')){$('lessonEdit').value=JSON.stringify(starter(),null,2);$('editorStatus').textContent='Starter loaded. Edit it, then validate.'}};$('loadFileBtn').onclick=()=>$('loadFile').click();$('loadFile').onchange=async e=>{let f=e.target.files[0];if(f){if(f.size>2000000)$('editorStatus').textContent='File too large.';else{$('lessonEdit').value=await f.text();$('editorStatus').textContent='JSON loaded. Validate before using.'}}e.target.value=''};$('validateLesson').onclick=()=>editorRun(d=>$('editorStatus').textContent='Valid lesson · '+d.order.length+' module(s).');$('downloadJSON').onclick=()=>editorRun(d=>{download(d.lessonId+'.json',JSON.stringify(d,null,2),'application/json;charset=utf-8');$('editorStatus').textContent='Lesson JSON exported.'});$('downloadHTML').onclick=()=>editorRun(d=>{let doc=new DOMParser().parseFromString(initialTemplate,'text/html');doc.getElementById('lab-host-config')?.remove();doc.getElementById('lesson-data').textContent=json(d);doc.title=d.title+' | Literary Reading Lab';download(d.lessonId+'.html','<!doctype html>\n'+doc.documentElement.outerHTML,'text/html;charset=utf-8');$('editorStatus').textContent='New standalone HTML saved. Open it separately to teach.'});$('applyLesson').onclick=()=>editorRun(d=>{if(!confirm('Switch the preview to this lesson? Current work remains in its own local storage; export first if local saving is unavailable.'))return;persist();D=d;M=d.modules;order=d.order;version=fingerprint(D);argElement=element=D.defaultModule;topic=0;showB=false;read();render();resetTimer();$('editor').close()});
+// Bind controls.
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());$('response').oninput=()=>{work.notes[noteKey()]=$('response').value.slice(0,12000);persist();$('saveStatus').textContent=localMsg()};$('revealBtn').onclick=()=>{let h=$('scaffold').hidden;$('scaffold').hidden=!h;$('revealBtn').setAttribute('aria-expanded',String(h));$('revealBtn').textContent=h?'Hide possible reading':'Show a possible reading'};$('prevBtn').onclick=()=>go(element,topic-1);$('nextBtn').onclick=()=>topic===M[element].topics.length-1?showArgument(element):go(element,topic+1);$('modeBtn').onclick=()=>{teacher=!teacher;if(!teacher)projection=false;renderMode()};$('projectBtn').onclick=()=>{projection=!projection;renderMode()};$('topSourceBtn').onclick=()=>openDialog('sources');$('guideBtn').onclick=()=>openDialog('guide');$('quickLab').onclick=()=>showArgument(D.defaultModule);$('argumentBtn').onclick=()=>showArgument(element);$('argParticipant').oninput=e=>{work.participant=e.target.value.trimStart().slice(0,100);persist();e.target.removeAttribute('aria-invalid');markChanged()};$('principle').onchange=e=>{work.principles[argElement]=e.target.value;persist();e.target.removeAttribute('aria-invalid');markChanged()};$('exportBtn').onclick=()=>teacher?openCollection():studentExport();$('argExport').onclick=studentExport;$('saveParticipant').onclick=()=>status(capture());$('captureCurrent').onclick=()=>{if(!work.participant.trim()){ $('collection').close();showArgument(element);$('argParticipant').focus();status('Enter a participant code first.')}else status(capture())};$('collectBtn').onclick=openCollection;$('collectExport').onclick=exportCSV;$('newParticipant').onclick=$('newDraft').onclick=newParticipant;$('importBtn').onclick=()=>$('importFiles').click();$('importFiles').onchange=e=>{importFiles([...e.target.files]);e.target.value=''};$('clearRecords').onclick=()=>{if(confirm('Clear saved participant records? Export first. Current draft is retained.')){records=[];persist();renderRecords();renderMode();status('Collection cleared.')}};$('quizBtn').onclick=()=>{renderQuiz();openDialog('quiz')};$('quizCheck').onclick=()=>{let q=qstate();if(Number.isInteger(q.answers[q.index])){q.checked[q.index]=true;persist();renderQuiz()}};$('quizBack').onclick=()=>{qstate().index--;renderQuiz()};$('quizNext').onclick=()=>{if(qstate().index===M[element].quiz.length-1){$('quiz').close();return}qstate().index++;renderQuiz()};$('quizReset').onclick=()=>{if(confirm('Restart practice for this module?')){delete work.quizzes[element];persist();renderQuiz()}};$('argument').addEventListener('close',()=>{clearInterval(timer);timer=null;resetTimer()});
+// GitHub Pages / Supabase transport. Only the publishable API key belongs in config.js.
+const deployedVersion="poetics-intro-ba90ea67";
+const cfg=globalThis.POETICS_CONFIG||{};
+const base=String(cfg.url||'').trim().replace(/\/$/,'');
+const apiKey=String(cfg.publishableKey||'').trim();
+const hosted=/^https:\/\/[a-z0-9]+\.supabase\.co$/i.test(base)&&/^sb_publishable_[A-Za-z0-9_-]+$/.test(apiKey);
+const classCode=new URLSearchParams(location.hash.slice(1)).get('class')||'';
+const online={ready:false,version:'',url:'',rows:[],busy:false,receipt:null};
+async function rpc(name,...args){
+ if(!hosted)throw Error('The online classroom is not configured.');
+ const routes={connectionInfo:['poetics_class_status',{p_code:classCode}],submitWork:['poetics_submit',{p_code:classCode,p_work:args[0]}]};
+ const route=routes[name];if(!route)throw Error('This action requires the private dashboard.');
+ const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),15000);
+ try{const r=await fetch(base+'/rest/v1/rpc/'+route[0],{method:'POST',headers:{apikey:apiKey,'Content-Type':'application/json'},body:JSON.stringify(route[1]),signal:controller.signal,cache:'no-store',referrerPolicy:'no-referrer'});let result;try{result=await r.json()}catch{throw Error('Unexpected server response.')}if(!r.ok)throw Error(result.message||'Submission service unavailable.');return result}finally{clearTimeout(timeout)}
+}
+function withTimeout(p,ms){let timer;return Promise.race([p,new Promise((_,reject)=>timer=setTimeout(()=>reject(Error('Connection timed out.')),ms))]).finally(()=>clearTimeout(timer))}
+function setArgStatus(msg,state=''){$('argStatus').textContent=msg;$('argStatus').dataset.state=state}
+function markChanged(){online.receipt=null;if(!online.busy)setArgStatus(localMsg());refreshSubmitUI()}
+function isConnected(){return online.ready&&online.version===version&&argElement==='character'}
+function studentLink(){const u=new URL(location.href);u.search='?activity=character';u.hash='class='+encodeURIComponent($('adminKey').value.trim());return u.href}
+function refreshSubmitUI(){const m=M[argElement]||M[D.defaultModule];$('submitWorkBtn').textContent=online.busy?'Submitting…':online.receipt?'Submitted — send updated work':m.activity==='create'?'Submit my character':'Submit my work';$('submitWorkBtn').disabled=online.busy;const ready=isConnected();$('argHint').textContent=ready?'Your submission goes to your instructor’s private class collection. Use your assigned code if provided.':argElement!=='character'?'Online collection is currently enabled only for Character. Use a backup for this activity.':!hosted?'Online collection not configured. Use a backup or the instructor’s shared link.':!classCode?'Use your instructor’s full activity link to submit online. You can still prepare your answers here.':'Checking class access or connection. You can write now and retry Submit if necessary.';if($('connectionState')){$('connectionState').textContent=hosted?'Supabase configured. The class activity link enables submission; responses are private in the dashboard.':'Offline or not configured. Add the project URL and publishable key in config.js.';if($('adminKey').value.trim())$('shareLink').value=studentLink();else $('shareLink').value='';const a=$('privateSheet');a.hidden=!hosted;if(hosted)a.href='https://supabase.com/dashboard/project/'+new URL(base).hostname.split('.')[0]+'/editor';}}
+async function checkConnection(){if(hosted&&classCode&&version===deployedVersion){try{const r=await withTimeout(rpc('connectionInfo'),8000);online.ready=!!r.ready;online.version=r.version||''}catch(e){online.ready=false}}refreshSubmitUI()}
+$('adminKey').oninput=refreshSubmitUI;
+function validateActivity(){const m=M[argElement],fields=[[$('argParticipant'),'Enter your name or participant code.']];for(const f of m.fields.filter(f=>f.required!==false))fields.push([$('field-'+f.id),'Complete '+f.label.toLowerCase()+'.']);if(m.requirePrinciple)fields.push([$('principle'),'Choose one literary idea.']);for(const [el,msg] of fields){if(!el.value.trim()){el.setAttribute('aria-invalid','true');el.focus();el.scrollIntoView({block:'center',behavior:'auto'});setArgStatus(msg,'error');return false}}return true}
+function activityPayload(){const m=M[argElement],a=work.arguments[argElement]||{};return {lesson:version,module:argElement,id:work.id,participant:work.participant.trim(),fields:Object.fromEntries(m.fields.map(f=>[f.id,String(a[f.id]||'').trim()])),principle:work.principles[argElement]||''}}
+async function submitOnline(){if(online.busy||!validateActivity())return;online.busy=true;refreshSubmitUI();if(!isConnected()){if(hosted)await checkConnection();if(!isConnected()){online.busy=false;refreshSubmitUI();setArgStatus('Not submitted. Open the shared online link, or download a backup / copy your work for your instructor.','error');return}}const payload=activityPayload();setArgStatus('Sending your work…');refreshSubmitUI();let timerId;try{let r=await Promise.race([rpc('submitWork',payload),new Promise((_,reject)=>timerId=setTimeout(()=>reject(Error('Connection timed out.')),25000))]);if(!r?.ok||!r.receipt)throw Error('No confirmation received.');if(JSON.stringify(activityPayload())===JSON.stringify(payload)){online.receipt=r.receipt;setArgStatus('Submitted successfully ✓ Receipt: '+r.receipt+'. You may close the activity.','success')}else{online.receipt=null;setArgStatus('Earlier answers were submitted. You have changed them since; submit again to send the updated version.','error')}}catch(e){setArgStatus('No confirmation yet. Your answers remain here. Try Submit again or use a backup. '+e.message,'error')}finally{clearTimeout(timerId);online.busy=false;refreshSubmitUI()}}
+async function copyText(value,element){try{await navigator.clipboard.writeText(value);return true}catch(e){if(element){element.focus();element.select();try{return document.execCommand('copy')}catch(e){}}return false}}
+$('labCollection').onclick=()=>{$('argument').close();openCollection()};$('submitWorkBtn').onclick=submitOnline;$('copyWork').onclick=async()=>{if(!validateActivity())return;let m=M[argElement],p=activityPayload(),v=[D.title,p.participant,...m.fields.map(f=>f.label+': '+p.fields[f.id]),...(p.principle?['Literary idea: '+p.principle]:[])].join('\n');if(await copyText(v))setArgStatus('Copied. Send it privately to your instructor; this is not an online submission.','success');else{let box=$('manualCopy');if(!box){box=document.createElement('textarea');box.id='manualCopy';box.className='copyFallback';box.readOnly=true;$('argHint').after(box)}box.value=v;box.focus();box.select();setArgStatus('Select and copy the text below to send privately to your instructor.','error')}};
+$('copyLink').onclick=async()=>{let el=$('shareLink');if(!el.value){$('remoteStatus').textContent='Deploy the classroom first.';return}$('remoteStatus').textContent=await copyText(el.value,el)?'Link copied. Share it in the meeting chat.':'Select and copy the link above.'};
+$('collection').addEventListener('close',()=>{$('adminKey').value='';$('shareLink').value='';$('remoteStatus').textContent=''});
+validate(D);read();render();resetTimer();checkConnection();const requested=globalThis.LAB_DIRECT_MODULE||new URLSearchParams(location.search).get('activity');if(requested&&own(M,requested)){go(requested);showArgument(requested)}
+</script></body></html>
